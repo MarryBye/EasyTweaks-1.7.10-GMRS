@@ -115,7 +115,8 @@ public final class ChestRules {
         }
 
         TileEntityChest chest = (TileEntityChest) tileEntity;
-        chest.checkForAdjacentChests();
+        // Opening or reading the chest always uses the current blocks, even if a neighbour update was missed.
+        refresh(chest);
         if (isBlocked(world, x, y, z)) {
             return null;
         }
