@@ -19,7 +19,12 @@ public class MixinTileEntityChest {
         if (!Config.enabled || !Config.chestsAllowAdjacent) {
             return;
         }
-        ChestRules.refresh((TileEntityChest) (Object) this);
+        TileEntityChest chest = (TileEntityChest) (Object) this;
+        if (chest.adjacentChestChecked) {
+            ci.cancel();
+            return;
+        }
+        ChestRules.refresh(chest);
         ci.cancel();
     }
 }

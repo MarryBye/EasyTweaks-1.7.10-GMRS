@@ -42,15 +42,16 @@ public final class ChestRules {
     /** Recomputes the partner links for one chest. At most one partner is allowed and triples stay single. */
     public static void refresh(TileEntityChest chest) {
         World world = chest.getWorldObj();
+        if (world == null) {
+            chest.adjacentChestChecked = false;
+            return;
+        }
+
         chest.adjacentChestChecked = true;
         chest.adjacentChestZNeg = null;
         chest.adjacentChestXPos = null;
         chest.adjacentChestXNeg = null;
         chest.adjacentChestZPos = null;
-
-        if (world == null) {
-            return;
-        }
 
         int meta = world.getBlockMetadata(chest.xCoord, chest.yCoord, chest.zCoord);
         if (isForcedSingle(meta)) {

@@ -14,7 +14,7 @@ public class MixinTileEntityChestRenderer {
     @Redirect(
         method = "renderTileEntityAt",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/tileentity/TileEntityChest;getBlockMetadata()I"))
-    private static int easyTweaks$maskMetadata(TileEntityChest chest) {
+    private int easyTweaks$maskMetadata(TileEntityChest chest) {
         return chest.getBlockMetadata() & 7;
     }
 }

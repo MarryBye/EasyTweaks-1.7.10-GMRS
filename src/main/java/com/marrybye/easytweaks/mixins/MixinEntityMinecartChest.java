@@ -19,7 +19,7 @@ public class MixinEntityMinecartChest {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/entity/item/EntityMinecartChest;func_145778_a(Lnet/minecraft/item/Item;IF)Lnet/minecraft/entity/item/EntityItem;"))
-    private static EntityItem easyTweaks$noExtraChest(EntityMinecartChest minecart, Item item, int size, float offset) {
+    private EntityItem easyTweaks$noExtraChest(EntityMinecartChest minecart, Item item, int size, float offset) {
         if (Config.enabled && Config.minecartChestNoExtraChest) {
             return null;
         }
