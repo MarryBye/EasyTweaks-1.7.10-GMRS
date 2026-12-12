@@ -18,6 +18,11 @@ import net.minecraftforge.common.util.ForgeDirection;
  * why the game refuses to place two single chests side by side. EasyTweaks keeps the pairing in the tile entity but
  * only
  * links two chests that face the same way, sit on the left/right axis and are not already part of another pair.
+ *
+ * <p>
+ * Pairing is sticky: a chest that already has a valid partner keeps it. Placing a third chest next to a large chest
+ * must never dissolve the existing pair, otherwise the renderer (which draws only the negative-side half) and the
+ * bounds (which use the same links) disagree and parts of the chest become invisible.
  */
 public final class ChestRules {
 
@@ -48,22 +53,25 @@ public final class ChestRules {
         }
 
         chest.adjacentChestChecked = true;
-        chest.adjacentChestZNeg = null;
-        chest.adjacentChestXPos = null;
-        chest.adjacentChestXNeg = null;
-        chest.adjacentChestZPos = null;
 
         int meta = world.getBlockMetadata(chest.xCoord, chest.yCoord, chest.zCoord);
-        if (isForcedSingle(meta)) {
-            return;
-        }
-
         int facing = facing(meta);
-        if (facing < 2 || facing > 5) {
+        if (isForcedSingle(meta) || facing < 2 || facing > 5) {
+            clearLinks(chest);
             return;
         }
 
         boolean xAxis = facing == 2 || facing == 3;
+
+        // Keep an existing pair. A third chest placed next to a large chest must not dissolve the pair.
+        TileEntityChest existing = existingPartner(chest, xAxis, facing);
+        if (existing != null) {
+            linkPair(chest, existing);
+            return;
+        }
+
+        clearLinks(chest);
+
         TileEntityChest negative = candidate(chest, xAxis ? -1 : 0, xAxis ? 0 : -1);
         TileEntityChest positive = candidate(chest, xAxis ? 1 : 0, xAxis ? 0 : 1);
 
@@ -74,43 +82,27 @@ public final class ChestRules {
             return;
         }
 
-        TileEntityChest partner = negativeAvailable ? negative : positive;
-        clearLinks(partner);
-        partner.adjacentChestChecked = true;
-
-        if (partner == negative) {
-            if (xAxis) {
-                chest.adjacentChestXNeg = partner;
-                partner.adjacentChestXPos = chest;
-            } else {
-                chest.adjacentChestZNeg = partner;
-                partner.adjacentChestZPos = chest;
-            }
-        } else {
-            if (xAxis) {
-                chest.adjacentChestXPos = partner;
-                partner.adjacentChestXNeg = chest;
-            } else {
-                chest.adjacentChestZPos = partner;
-                partner.adjacentChestZNeg = chest;
-            }
-        }
+        linkPair(chest, negativeAvailable ? negative : positive);
     }
 
     /** Returns the side of the block that should extend its bounds, or 0 for a single chest. */
     public static int boundsSide(TileEntityChest chest) {
         chest.checkForAdjacentChests();
-        if (chest.adjacentChestZNeg != null) {
-            return 1;
+        TileEntityChest partner = partner(chest);
+        if (partner == null) {
+            return 0;
         }
-        if (chest.adjacentChestZPos != null) {
-            return 2;
-        }
-        if (chest.adjacentChestXNeg != null) {
+        if (partner.xCoord < chest.xCoord) {
             return 3;
         }
-        if (chest.adjacentChestXPos != null) {
+        if (partner.xCoord > chest.xCoord) {
             return 4;
+        }
+        if (partner.zCoord < chest.zCoord) {
+            return 1;
+        }
+        if (partner.zCoord > chest.zCoord) {
+            return 2;
         }
         return 0;
     }
@@ -143,20 +135,70 @@ public final class ChestRules {
             partnerFirst ? chest : partner);
     }
 
+    /** Returns the valid current partner, or null. Fields that no longer point at a real chest are ignored. */
     public static TileEntityChest partner(TileEntityChest chest) {
-        if (chest.adjacentChestXNeg != null) {
-            return chest.adjacentChestXNeg;
+        World world = chest.getWorldObj();
+        if (world == null) {
+            return null;
         }
-        if (chest.adjacentChestXPos != null) {
-            return chest.adjacentChestXPos;
+
+        int facing = facing(world.getBlockMetadata(chest.xCoord, chest.yCoord, chest.zCoord));
+        if (facing < 2 || facing > 5) {
+            return null;
         }
-        if (chest.adjacentChestZNeg != null) {
-            return chest.adjacentChestZNeg;
+        return existingPartner(chest, facing == 2 || facing == 3, facing);
+    }
+
+    /**
+     * A partner is "existing" when one of the two merge-axis links is already set and the block at that side is still a
+     * same-facing chest. This is deliberately based on the side, not on the old tile entity object: replacing one half
+     * of a large chest must be able to repair the pair.
+     */
+    private static TileEntityChest existingPartner(TileEntityChest chest, boolean xAxis, int facing) {
+        if (xAxis) {
+            if (chest.adjacentChestXNeg != null) {
+                TileEntityChest partner = validPartnerAt(chest, -1, 0, facing);
+                if (partner != null) {
+                    return partner;
+                }
+            }
+            if (chest.adjacentChestXPos != null) {
+                TileEntityChest partner = validPartnerAt(chest, 1, 0, facing);
+                if (partner != null) {
+                    return partner;
+                }
+            }
+        } else {
+            if (chest.adjacentChestZNeg != null) {
+                TileEntityChest partner = validPartnerAt(chest, 0, -1, facing);
+                if (partner != null) {
+                    return partner;
+                }
+            }
+            if (chest.adjacentChestZPos != null) {
+                TileEntityChest partner = validPartnerAt(chest, 0, 1, facing);
+                if (partner != null) {
+                    return partner;
+                }
+            }
         }
-        return chest.adjacentChestZPos;
+        return null;
     }
 
     private static TileEntityChest candidate(TileEntityChest chest, int dx, int dz) {
+        World world = chest.getWorldObj();
+        if (world == null) {
+            return null;
+        }
+
+        int facing = facing(world.getBlockMetadata(chest.xCoord, chest.yCoord, chest.zCoord));
+        if (facing < 2 || facing > 5) {
+            return null;
+        }
+        return validPartnerAt(chest, dx, dz, facing);
+    }
+
+    private static TileEntityChest validPartnerAt(TileEntityChest chest, int dx, int dz, int facing) {
         World world = chest.getWorldObj();
         if (world == null) {
             return null;
@@ -174,11 +216,8 @@ public final class ChestRules {
             return null;
         }
 
-        int ownFacing = facing(world.getBlockMetadata(chest.xCoord, y, chest.zCoord));
-        int otherFacing = facing(world.getBlockMetadata(x, y, z));
-        if (ownFacing < 2 || ownFacing > 5
-            || ownFacing != otherFacing
-            || isForcedSingle(world.getBlockMetadata(x, y, z))) {
+        int otherMeta = world.getBlockMetadata(x, y, z);
+        if (facing(otherMeta) != facing || isForcedSingle(otherMeta)) {
             return null;
         }
 
@@ -201,9 +240,41 @@ public final class ChestRules {
         }
 
         boolean xAxis = facing == 2 || facing == 3;
+        TileEntityChest existing = existingPartner(candidate, xAxis, facing);
+        if (existing == exclude) {
+            // The candidate already keeps this exact pair; a third chest must not break it.
+            return false;
+        }
+        if (existing != null) {
+            return true;
+        }
+
         TileEntityChest negative = candidate(candidate, xAxis ? -1 : 0, xAxis ? 0 : -1);
         TileEntityChest positive = candidate(candidate, xAxis ? 1 : 0, xAxis ? 0 : 1);
         return (negative != null && negative != exclude) || (positive != null && positive != exclude);
+    }
+
+    private static void linkPair(TileEntityChest chest, TileEntityChest partner) {
+        clearLinks(chest);
+        clearLinks(partner);
+
+        int dx = partner.xCoord - chest.xCoord;
+        int dz = partner.zCoord - chest.zCoord;
+        if (dx == -1) {
+            chest.adjacentChestXNeg = partner;
+            partner.adjacentChestXPos = chest;
+        } else if (dx == 1) {
+            chest.adjacentChestXPos = partner;
+            partner.adjacentChestXNeg = chest;
+        } else if (dz == -1) {
+            chest.adjacentChestZNeg = partner;
+            partner.adjacentChestZPos = chest;
+        } else if (dz == 1) {
+            chest.adjacentChestZPos = partner;
+            partner.adjacentChestZNeg = chest;
+        }
+
+        partner.adjacentChestChecked = true;
     }
 
     private static void clearLinks(TileEntityChest chest) {
