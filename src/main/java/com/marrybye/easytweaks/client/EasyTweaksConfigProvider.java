@@ -1,0 +1,122 @@
+package com.marrybye.easytweaks.client;
+
+import com.marrybye.configui.api.ConfigCategory;
+import com.marrybye.configui.api.ConfigScreenBuilder;
+import com.marrybye.configui.api.ConfigScreenProvider;
+import com.marrybye.configui.ui.UiIcons;
+import com.marrybye.easytweaks.Config;
+import com.marrybye.easytweaks.EasyTweaks;
+
+public class EasyTweaksConfigProvider implements ConfigScreenProvider {
+
+    @Override
+    public String getModId() {
+        return EasyTweaks.MODID;
+    }
+
+    @Override
+    public String getTitleKey() {
+        return "config.easytweaks.title";
+    }
+
+    @Override
+    public void build(ConfigScreenBuilder builder) {
+        ConfigCategory general = builder.category("general", "config.easytweaks.category.general", UiIcons.COMPASS);
+        builder.bool(
+            general,
+            "config.easytweaks.enabled",
+            "config.easytweaks.enabled.tooltip",
+            () -> Config.enabled,
+            value -> Config.enabled = value,
+            true);
+
+        ConfigCategory chests = builder.category("chests", "config.easytweaks.category.chests", UiIcons.HOPPER);
+        builder.bool(
+            chests,
+            "config.easytweaks.chestsAllowAdjacent",
+            "config.easytweaks.chestsAllowAdjacent.tooltip",
+            () -> Config.chestsAllowAdjacent,
+            value -> Config.chestsAllowAdjacent = value,
+            true);
+        builder.bool(
+            chests,
+            "config.easytweaks.chestsSneakToSeparate",
+            "config.easytweaks.chestsSneakToSeparate.tooltip",
+            () -> Config.chestsSneakToSeparate,
+            value -> Config.chestsSneakToSeparate = value,
+            true);
+
+        ConfigCategory plants = builder.category("plants", "config.easytweaks.category.plants", UiIcons.SAPLING);
+        builder.bool(
+            plants,
+            "config.easytweaks.sugarCaneAnySoil",
+            "config.easytweaks.sugarCaneAnySoil.tooltip",
+            () -> Config.sugarCaneAnySoil,
+            value -> Config.sugarCaneAnySoil = value,
+            true);
+        builder.bool(
+            plants,
+            "config.easytweaks.vegetationAnySoil",
+            "config.easytweaks.vegetationAnySoil.tooltip",
+            () -> Config.vegetationAnySoil,
+            value -> Config.vegetationAnySoil = value,
+            true);
+        builder.bool(
+            plants,
+            "config.easytweaks.cactusIgnoresNeighbors",
+            "config.easytweaks.cactusIgnoresNeighbors.tooltip",
+            () -> Config.cactusIgnoresNeighbors,
+            value -> Config.cactusIgnoresNeighbors = value,
+            true);
+
+        ConfigCategory blocks = builder.category("blocks", "config.easytweaks.category.blocks", UiIcons.CRAFTING_TABLE);
+        builder.bool(
+            blocks,
+            "config.easytweaks.trapdoorsStayWithoutSupport",
+            "config.easytweaks.trapdoorsStayWithoutSupport.tooltip",
+            () -> Config.trapdoorsStayWithoutSupport,
+            value -> Config.trapdoorsStayWithoutSupport = value,
+            true);
+
+        ConfigCategory placement = builder.category("placement", "config.easytweaks.category.placement", UiIcons.MAP);
+        builder.bool(
+            placement,
+            "config.easytweaks.doorsFromSide",
+            "config.easytweaks.doorsFromSide.tooltip",
+            () -> Config.doorsFromSide,
+            value -> Config.doorsFromSide = value,
+            true);
+        builder.bool(
+            placement,
+            "config.easytweaks.bedsFromSide",
+            "config.easytweaks.bedsFromSide.tooltip",
+            () -> Config.bedsFromSide,
+            value -> Config.bedsFromSide = value,
+            true);
+        builder.bool(
+            placement,
+            "config.easytweaks.bedsNeedSupport",
+            "config.easytweaks.bedsNeedSupport.tooltip",
+            () -> Config.bedsNeedSupport,
+            value -> Config.bedsNeedSupport = value,
+            false);
+
+        ConfigCategory entities = builder.category("entities", "config.easytweaks.category.entities", UiIcons.FEATHER);
+        builder.bool(
+            entities,
+            "config.easytweaks.boatsDontCrash",
+            "config.easytweaks.boatsDontCrash.tooltip",
+            () -> Config.boatsDontCrash,
+            value -> Config.boatsDontCrash = value,
+            true);
+        builder.bool(
+            entities,
+            "config.easytweaks.minecartChestNoExtraChest",
+            "config.easytweaks.minecartChestNoExtraChest.tooltip",
+            () -> Config.minecartChestNoExtraChest,
+            value -> Config.minecartChestNoExtraChest = value,
+            true);
+
+        builder.onSave(Config::save);
+    }
+}

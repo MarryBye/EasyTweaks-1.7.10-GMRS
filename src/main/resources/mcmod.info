@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "Small quality-of-life fixes for Minecraft 1.7.10: chests can be placed next to each other, sugar cane and plants accept more soils, cactus survives neighbouring blocks, trapdoors stay without support, boats no longer shatter on land, doors and beds can be placed from the side, and chest minecarts stop dropping an extra chest. Every tweak has an in-game toggle.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "https://github.com/MarryBye/EasyTweaks-1.7.10-GMRS",
+		"updateUrl": "",
+		"authorList": ["marrybye"],
+		"credits": "Behaviour matched against Minecraft 26.4. Chest pairing, boat destruction, trapdoor support, door and bed placement, sugar cane and vegetation soils, and the chest minecart drop were checked in the decompiled 26.4 sources. Hodgepodge and Et Futurum Requiem already cover other tweaks and are not duplicated here.",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify", "unimixins", "configui"],
+		"dependencies": [],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
+}

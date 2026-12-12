@@ -1,0 +1,37 @@
+config.easytweaks.title=EasyTweaks
+config.easytweaks.category.general=General
+config.easytweaks.category.chests=Chests
+config.easytweaks.category.plants=Plants
+config.easytweaks.category.blocks=Blocks
+config.easytweaks.category.placement=Placement
+config.easytweaks.category.entities=Entities
+
+config.easytweaks.enabled=Enable EasyTweaks
+config.easytweaks.enabled.tooltip=Turns every tweak of the mod on or off.
+
+config.easytweaks.chestsAllowAdjacent=Place Chests Side By Side
+config.easytweaks.chestsAllowAdjacent.tooltip=Chests may be placed next to any chest. Two chests merge only when they face the same way and form a valid pair; a third chest stays single.
+config.easytweaks.chestsSneakToSeparate=Sneak To Keep Chests Single
+config.easytweaks.chestsSneakToSeparate.tooltip=Sneaking while placing a chest keeps the new chest separate, even next to a matching chest.
+
+config.easytweaks.sugarCaneAnySoil=Sugar Cane On Any Dirt
+config.easytweaks.sugarCaneAnySoil.tooltip=Sugar cane may be placed on mycelium and on modded soils registered as dirt or sand in the OreDictionary. It still needs adjacent water.
+config.easytweaks.vegetationAnySoil=Plants On Any Dirt
+config.easytweaks.vegetationAnySoil.tooltip=Flowers, saplings and tall grass may be placed on mycelium and on modded dirt.
+config.easytweaks.cactusIgnoresNeighbors=Cactus Ignores Neighbours
+config.easytweaks.cactusIgnoresNeighbors.tooltip=Cactus no longer breaks when a block is placed next to it. This is a deliberate change: modern Minecraft still breaks the cactus.
+
+config.easytweaks.trapdoorsStayWithoutSupport=Trapdoors Without Support
+config.easytweaks.trapdoorsStayWithoutSupport.tooltip=Removing the block behind a trapdoor no longer breaks the trapdoor. Redstone control still works.
+
+config.easytweaks.doorsFromSide=Place Doors From The Side
+config.easytweaks.doorsFromSide.tooltip=Doors may be placed by clicking a side face of a block, not only its top face. The door still needs a solid block below.
+config.easytweaks.bedsFromSide=Place Beds From The Side
+config.easytweaks.bedsFromSide.tooltip=Beds may be placed by clicking a side face of a block, not only its top face.
+config.easytweaks.bedsNeedSupport=Beds Need A Floor
+config.easytweaks.bedsNeedSupport.tooltip=Require a solid block below both bed halves. When off, beds may float as they do in modern Minecraft.
+
+config.easytweaks.boatsDontCrash=Boats Do Not Crash
+config.easytweaks.boatsDontCrash.tooltip=Boats stop on landing instead of breaking into three planks and two sticks.
+config.easytweaks.minecartChestNoExtraChest=Chest Minecart Fix
+config.easytweaks.minecartChestNoExtraChest.tooltip=Breaking a minecart with chest no longer drops an extra chest in addition to the minecart itself.
