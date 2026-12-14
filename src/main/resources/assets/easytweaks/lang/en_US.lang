@@ -35,3 +35,6 @@ config.easytweaks.boatsDontCrash=Boats Do Not Crash
 config.easytweaks.boatsDontCrash.tooltip=Boats stop on landing instead of breaking into three planks and two sticks.
 config.easytweaks.minecartChestNoExtraChest=Chest Minecart Fix
 config.easytweaks.minecartChestNoExtraChest.tooltip=Breaking a minecart with chest no longer drops an extra chest in addition to the minecart itself.
+
+config.easytweaks.debugLogging=Debug Logging
+config.easytweaks.debugLogging.tooltip=Write diagnostic messages to the log (off by default).

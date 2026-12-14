@@ -21,6 +21,8 @@ public final class Config {
 
     /** Master switch for every tweak in the mod. */
     public static boolean enabled = true;
+    /** Write diagnostic messages to the log (off by default). */
+    public static boolean debugLogging = false;
 
     // Chests
     /** Allow chests to be placed next to any chest, not only when they form a valid large chest. */
@@ -60,6 +62,11 @@ public final class Config {
         configuration = new Configuration(configFile);
 
         enabled = configuration.getBoolean("enabled", GENERAL, enabled, "Master switch for EasyTweaks.");
+        debugLogging = configuration.getBoolean(
+            "debugLogging",
+            GENERAL,
+            debugLogging,
+            "Write diagnostic messages to the log (off by default).");
 
         chestsAllowAdjacent = configuration.getBoolean(
             "chestsAllowAdjacent",
@@ -130,6 +137,8 @@ public final class Config {
 
         configuration.get(GENERAL, "enabled", true, "Master switch for EasyTweaks.")
             .set(enabled);
+        configuration.get(GENERAL, "debugLogging", false, "Write diagnostic messages to the log.")
+            .set(debugLogging);
 
         configuration.get(CHESTS, "chestsAllowAdjacent", true, "Allow chests to be placed next to any chest.")
             .set(chestsAllowAdjacent);

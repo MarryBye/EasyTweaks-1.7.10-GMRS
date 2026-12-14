@@ -35,3 +35,6 @@ config.easytweaks.boatsDontCrash=Лодки не разбиваются
 config.easytweaks.boatsDontCrash.tooltip=Лодка останавливается при ударе о берег, а не разбивается на три доски и две палки.
 config.easytweaks.minecartChestNoExtraChest=Исправление вагонетки с сундуком
 config.easytweaks.minecartChestNoExtraChest.tooltip=Разрушенная вагонетка с сундуком больше не выдаёт лишний сундук вдобавок к самой вагонетке.
+
+config.easytweaks.debugLogging=Отладочные логи
+config.easytweaks.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).

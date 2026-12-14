@@ -29,6 +29,13 @@ public class EasyTweaksConfigProvider implements ConfigScreenProvider {
             () -> Config.enabled,
             value -> Config.enabled = value,
             true);
+        builder.bool(
+            general,
+            "config.easytweaks.debugLogging",
+            "config.easytweaks.debugLogging.tooltip",
+            () -> Config.debugLogging,
+            value -> Config.debugLogging = value,
+            false);
 
         ConfigCategory chests = builder.category("chests", "config.easytweaks.category.chests", UiIcons.HOPPER);
         builder.bool(
