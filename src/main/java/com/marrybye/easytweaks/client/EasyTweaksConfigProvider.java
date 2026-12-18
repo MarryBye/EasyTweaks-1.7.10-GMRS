@@ -1,13 +1,13 @@
 package com.marrybye.easytweaks.client;
 
-import com.marrybye.configui.api.ConfigCategory;
-import com.marrybye.configui.api.ConfigScreenBuilder;
-import com.marrybye.configui.api.ConfigScreenProvider;
-import com.marrybye.configui.ui.UiIcons;
 import com.marrybye.easytweaks.Config;
 import com.marrybye.easytweaks.EasyTweaks;
+import com.marrybye.mbui.api.MbConfigCategory;
+import com.marrybye.mbui.api.MbConfigScreenBuilder;
+import com.marrybye.mbui.api.MbConfigScreenProvider;
+import com.marrybye.mbui.ui.UiIcons;
 
-public class EasyTweaksConfigProvider implements ConfigScreenProvider {
+public class EasyTweaksConfigProvider implements MbConfigScreenProvider {
 
     @Override
     public String getModId() {
@@ -20,8 +20,8 @@ public class EasyTweaksConfigProvider implements ConfigScreenProvider {
     }
 
     @Override
-    public void build(ConfigScreenBuilder builder) {
-        ConfigCategory general = builder.category("general", "config.easytweaks.category.general", UiIcons.COMPASS);
+    public void build(MbConfigScreenBuilder builder) {
+        MbConfigCategory general = builder.category("general", "config.easytweaks.category.general", UiIcons.COMPASS);
         builder.bool(
             general,
             "config.easytweaks.enabled",
@@ -37,7 +37,7 @@ public class EasyTweaksConfigProvider implements ConfigScreenProvider {
             value -> Config.debugLogging = value,
             false);
 
-        ConfigCategory chests = builder.category("chests", "config.easytweaks.category.chests", UiIcons.HOPPER);
+        MbConfigCategory chests = builder.category("chests", "config.easytweaks.category.chests", UiIcons.HOPPER);
         builder.bool(
             chests,
             "config.easytweaks.chestsAllowAdjacent",
@@ -53,7 +53,7 @@ public class EasyTweaksConfigProvider implements ConfigScreenProvider {
             value -> Config.chestsSneakToSeparate = value,
             true);
 
-        ConfigCategory plants = builder.category("plants", "config.easytweaks.category.plants", UiIcons.SAPLING);
+        MbConfigCategory plants = builder.category("plants", "config.easytweaks.category.plants", UiIcons.SAPLING);
         builder.bool(
             plants,
             "config.easytweaks.sugarCaneAnySoil",
@@ -76,7 +76,8 @@ public class EasyTweaksConfigProvider implements ConfigScreenProvider {
             value -> Config.cactusIgnoresNeighbors = value,
             true);
 
-        ConfigCategory blocks = builder.category("blocks", "config.easytweaks.category.blocks", UiIcons.CRAFTING_TABLE);
+        MbConfigCategory blocks = builder
+            .category("blocks", "config.easytweaks.category.blocks", UiIcons.CRAFTING_TABLE);
         builder.bool(
             blocks,
             "config.easytweaks.trapdoorsStayWithoutSupport",
@@ -85,7 +86,7 @@ public class EasyTweaksConfigProvider implements ConfigScreenProvider {
             value -> Config.trapdoorsStayWithoutSupport = value,
             true);
 
-        ConfigCategory placement = builder.category("placement", "config.easytweaks.category.placement", UiIcons.MAP);
+        MbConfigCategory placement = builder.category("placement", "config.easytweaks.category.placement", UiIcons.MAP);
         builder.bool(
             placement,
             "config.easytweaks.doorsFromSide",
@@ -108,7 +109,8 @@ public class EasyTweaksConfigProvider implements ConfigScreenProvider {
             value -> Config.bedsNeedSupport = value,
             false);
 
-        ConfigCategory entities = builder.category("entities", "config.easytweaks.category.entities", UiIcons.FEATHER);
+        MbConfigCategory entities = builder
+            .category("entities", "config.easytweaks.category.entities", UiIcons.FEATHER);
         builder.bool(
             entities,
             "config.easytweaks.boatsDontCrash",

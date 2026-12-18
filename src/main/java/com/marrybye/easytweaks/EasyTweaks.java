@@ -15,7 +15,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     name = EasyTweaks.NAME,
     guiFactory = "com.marrybye.easytweaks.client.EasyTweaksConfigScreenFactory",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:configui;required-after:unimixins")
+    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:mbui;required-after:unimixins")
 public class EasyTweaks {
 
     public static final String MODID = "easytweaks";
