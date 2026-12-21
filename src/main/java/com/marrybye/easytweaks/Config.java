@@ -17,7 +17,21 @@ public final class Config {
     private static final String PLACEMENT = "placement";
     private static final String ENTITIES = "entities";
 
-    public static Configuration configuration;
+    private static final String ENABLED_COMMENT = "Master switch for EasyTweaks.";
+    private static final String DEBUG_COMMENT = "Write diagnostic messages to the log (off by default).";
+    private static final String CHESTS_ALLOW_ADJACENT_COMMENT = "Allow chests to be placed next to any chest, not only when they form a valid large chest.";
+    private static final String CHESTS_SNEAK_COMMENT = "Sneaking while placing a chest keeps the new chest single, like modern Minecraft.";
+    private static final String SUGAR_CANE_COMMENT = "Sugar cane may be placed on mycelium and on OreDictionary dirt and sand soils.";
+    private static final String VEGETATION_COMMENT = "Flowers, saplings and tall grass may be placed on mycelium and OreDictionary dirt soils.";
+    private static final String CACTUS_COMMENT = "Cactus no longer breaks when a solid block is placed next to it.";
+    private static final String TRAPDOOR_COMMENT = "Trapdoors stay in place when the block they are attached to is removed.";
+    private static final String DOORS_COMMENT = "Doors may be placed by clicking a side face instead of only the top face.";
+    private static final String BEDS_COMMENT = "Beds may be placed by clicking a side face instead of only the top face.";
+    private static final String BEDS_SUPPORT_COMMENT = "Require a solid block below both bed halves. Off matches modern floating beds.";
+    private static final String BOATS_COMMENT = "Boats stop on landing instead of breaking into planks and sticks.";
+    private static final String MINECART_COMMENT = "Breaking a minecart with chest no longer drops an extra chest.";
+
+    private static Configuration configuration;
 
     /** Master switch for every tweak in the mod. */
     public static boolean enabled = true;
@@ -58,76 +72,44 @@ public final class Config {
 
     private Config() {}
 
+    public static void debug(String message, Object... args) {
+        if (debugLogging) {
+            EasyTweaks.LOG.info("[DEBUG] " + message, args);
+        }
+    }
+
     public static void synchronizeConfiguration(File configFile) {
         configuration = new Configuration(configFile);
 
-        enabled = configuration.getBoolean("enabled", GENERAL, enabled, "Master switch for EasyTweaks.");
-        debugLogging = configuration.getBoolean(
-            "debugLogging",
-            GENERAL,
-            debugLogging,
-            "Write diagnostic messages to the log (off by default).");
+        enabled = configuration.getBoolean("enabled", GENERAL, enabled, ENABLED_COMMENT);
+        debugLogging = configuration.getBoolean("debugLogging", GENERAL, debugLogging, DEBUG_COMMENT);
 
-        chestsAllowAdjacent = configuration.getBoolean(
-            "chestsAllowAdjacent",
-            CHESTS,
-            chestsAllowAdjacent,
-            "Allow chests to be placed next to any chest, not only when they form a valid large chest.");
-        chestsSneakToSeparate = configuration.getBoolean(
-            "chestsSneakToSeparate",
-            CHESTS,
-            chestsSneakToSeparate,
-            "Sneaking while placing a chest keeps the new chest single, like modern Minecraft.");
+        chestsAllowAdjacent = configuration
+            .getBoolean("chestsAllowAdjacent", CHESTS, chestsAllowAdjacent, CHESTS_ALLOW_ADJACENT_COMMENT);
+        chestsSneakToSeparate = configuration
+            .getBoolean("chestsSneakToSeparate", CHESTS, chestsSneakToSeparate, CHESTS_SNEAK_COMMENT);
 
-        sugarCaneAnySoil = configuration.getBoolean(
-            "sugarCaneAnySoil",
-            PLANTS,
-            sugarCaneAnySoil,
-            "Sugar cane may be placed on mycelium and on OreDictionary dirt and sand soils.");
-        vegetationAnySoil = configuration.getBoolean(
-            "vegetationAnySoil",
-            PLANTS,
-            vegetationAnySoil,
-            "Flowers, saplings and tall grass may be placed on mycelium and OreDictionary dirt soils.");
-        cactusIgnoresNeighbors = configuration.getBoolean(
-            "cactusIgnoresNeighbors",
-            PLANTS,
-            cactusIgnoresNeighbors,
-            "Cactus no longer breaks when a solid block is placed next to it.");
+        sugarCaneAnySoil = configuration.getBoolean("sugarCaneAnySoil", PLANTS, sugarCaneAnySoil, SUGAR_CANE_COMMENT);
+        vegetationAnySoil = configuration
+            .getBoolean("vegetationAnySoil", PLANTS, vegetationAnySoil, VEGETATION_COMMENT);
+        cactusIgnoresNeighbors = configuration
+            .getBoolean("cactusIgnoresNeighbors", PLANTS, cactusIgnoresNeighbors, CACTUS_COMMENT);
 
-        trapdoorsStayWithoutSupport = configuration.getBoolean(
-            "trapdoorsStayWithoutSupport",
-            BLOCKS,
-            trapdoorsStayWithoutSupport,
-            "Trapdoors stay in place when the block they are attached to is removed.");
+        trapdoorsStayWithoutSupport = configuration
+            .getBoolean("trapdoorsStayWithoutSupport", BLOCKS, trapdoorsStayWithoutSupport, TRAPDOOR_COMMENT);
 
-        doorsFromSide = configuration.getBoolean(
-            "doorsFromSide",
-            PLACEMENT,
-            doorsFromSide,
-            "Doors may be placed by clicking a side face instead of only the top face.");
-        bedsFromSide = configuration
-            .getBoolean("bedsFromSide", PLACEMENT, bedsFromSide, "Beds may be placed by clicking a side face.");
-        bedsNeedSupport = configuration.getBoolean(
-            "bedsNeedSupport",
-            PLACEMENT,
-            bedsNeedSupport,
-            "Require a solid block below both bed halves. Off matches modern floating beds.");
+        doorsFromSide = configuration.getBoolean("doorsFromSide", PLACEMENT, doorsFromSide, DOORS_COMMENT);
+        bedsFromSide = configuration.getBoolean("bedsFromSide", PLACEMENT, bedsFromSide, BEDS_COMMENT);
+        bedsNeedSupport = configuration.getBoolean("bedsNeedSupport", PLACEMENT, bedsNeedSupport, BEDS_SUPPORT_COMMENT);
 
-        boatsDontCrash = configuration.getBoolean(
-            "boatsDontCrash",
-            ENTITIES,
-            boatsDontCrash,
-            "Boats stop on landing instead of breaking into planks and sticks.");
-        minecartChestNoExtraChest = configuration.getBoolean(
-            "minecartChestNoExtraChest",
-            ENTITIES,
-            minecartChestNoExtraChest,
-            "Breaking a minecart with chest no longer drops an extra chest.");
+        boatsDontCrash = configuration.getBoolean("boatsDontCrash", ENTITIES, boatsDontCrash, BOATS_COMMENT);
+        minecartChestNoExtraChest = configuration
+            .getBoolean("minecartChestNoExtraChest", ENTITIES, minecartChestNoExtraChest, MINECART_COMMENT);
 
         if (configuration.hasChanged()) {
             configuration.save();
         }
+        debug("Configuration loaded from {}", configFile.getName());
     }
 
     public static void save() {
@@ -135,38 +117,39 @@ public final class Config {
             return;
         }
 
-        configuration.get(GENERAL, "enabled", true, "Master switch for EasyTweaks.")
+        configuration.get(GENERAL, "enabled", true, ENABLED_COMMENT)
             .set(enabled);
-        configuration.get(GENERAL, "debugLogging", false, "Write diagnostic messages to the log.")
+        configuration.get(GENERAL, "debugLogging", false, DEBUG_COMMENT)
             .set(debugLogging);
 
-        configuration.get(CHESTS, "chestsAllowAdjacent", true, "Allow chests to be placed next to any chest.")
+        configuration.get(CHESTS, "chestsAllowAdjacent", true, CHESTS_ALLOW_ADJACENT_COMMENT)
             .set(chestsAllowAdjacent);
-        configuration.get(CHESTS, "chestsSneakToSeparate", true, "Sneaking keeps a placed chest single.")
+        configuration.get(CHESTS, "chestsSneakToSeparate", true, CHESTS_SNEAK_COMMENT)
             .set(chestsSneakToSeparate);
 
-        configuration.get(PLANTS, "sugarCaneAnySoil", true, "Sugar cane on mycelium and OreDictionary soils.")
+        configuration.get(PLANTS, "sugarCaneAnySoil", true, SUGAR_CANE_COMMENT)
             .set(sugarCaneAnySoil);
-        configuration.get(PLANTS, "vegetationAnySoil", true, "Plants on mycelium and OreDictionary dirt.")
+        configuration.get(PLANTS, "vegetationAnySoil", true, VEGETATION_COMMENT)
             .set(vegetationAnySoil);
-        configuration.get(PLANTS, "cactusIgnoresNeighbors", true, "Cactus ignores adjacent solid blocks.")
+        configuration.get(PLANTS, "cactusIgnoresNeighbors", true, CACTUS_COMMENT)
             .set(cactusIgnoresNeighbors);
 
-        configuration.get(BLOCKS, "trapdoorsStayWithoutSupport", true, "Trapdoors need no attachment block.")
+        configuration.get(BLOCKS, "trapdoorsStayWithoutSupport", true, TRAPDOOR_COMMENT)
             .set(trapdoorsStayWithoutSupport);
 
-        configuration.get(PLACEMENT, "doorsFromSide", true, "Doors can be placed from a side face.")
+        configuration.get(PLACEMENT, "doorsFromSide", true, DOORS_COMMENT)
             .set(doorsFromSide);
-        configuration.get(PLACEMENT, "bedsFromSide", true, "Beds can be placed from a side face.")
+        configuration.get(PLACEMENT, "bedsFromSide", true, BEDS_COMMENT)
             .set(bedsFromSide);
-        configuration.get(PLACEMENT, "bedsNeedSupport", false, "Beds require a solid floor under both halves.")
+        configuration.get(PLACEMENT, "bedsNeedSupport", false, BEDS_SUPPORT_COMMENT)
             .set(bedsNeedSupport);
 
-        configuration.get(ENTITIES, "boatsDontCrash", true, "Boats do not break on landing.")
+        configuration.get(ENTITIES, "boatsDontCrash", true, BOATS_COMMENT)
             .set(boatsDontCrash);
-        configuration.get(ENTITIES, "minecartChestNoExtraChest", true, "Chest minecarts drop no extra chest.")
+        configuration.get(ENTITIES, "minecartChestNoExtraChest", true, MINECART_COMMENT)
             .set(minecartChestNoExtraChest);
 
         configuration.save();
+        debug("Configuration saved");
     }
 }

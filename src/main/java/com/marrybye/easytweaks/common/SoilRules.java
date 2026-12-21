@@ -32,11 +32,7 @@ public final class SoilRules {
     }
 
     public static boolean isSugarCaneSoil(Block block, int meta) {
-        return block == Blocks.grass || block == Blocks.dirt
-            || block == Blocks.sand
-            || block == Blocks.mycelium
-            || isDirtLike(block, meta)
-            || isSandLike(block, meta);
+        return block == Blocks.grass || block == Blocks.dirt || isDirtLike(block, meta) || isSandLike(block, meta);
     }
 
     private static boolean isWater(Block block) {

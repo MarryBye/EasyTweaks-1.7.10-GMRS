@@ -65,6 +65,7 @@ public class MixinBlockChest {
         boolean forcedSingle = Config.chestsSneakToSeparate && placer instanceof EntityPlayer
             && ((EntityPlayer) placer).isSneaking();
         world.setBlockMetadataWithNotify(x, y, z, facing | (forcedSingle ? ChestRules.FORCED_SINGLE : 0), 3);
+        Config.debug("Placed chest at ({}, {}, {}) facing {} forcedSingle {}", x, y, z, facing, forcedSingle);
 
         TileEntity tileEntity = world.getTileEntity(x, y, z);
         if (tileEntity instanceof TileEntityChest) {
@@ -112,9 +113,6 @@ public class MixinBlockChest {
 
         if (newFacing == 0) {
             newFacing = 3;
-            if (negativeZ.func_149730_j() && !positiveZ.func_149730_j()) {
-                newFacing = 3;
-            }
             if (positiveZ.func_149730_j() && !negativeZ.func_149730_j()) {
                 newFacing = 2;
             }

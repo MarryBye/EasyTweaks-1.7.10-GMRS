@@ -8,7 +8,8 @@ replacing vanilla systems:
   the new chest single;
 - sugar cane accepts mycelium and modded soils registered as dirt or sand in the OreDictionary;
 - flowers, saplings and tall grass accept mycelium and modded dirt;
-- cactus no longer breaks when a block is placed next to it (a deliberate deviation: modern Minecraft still breaks it);
+- cactus no longer breaks when a block is placed next to it, a deliberate deviation because modern Minecraft still
+  breaks it;
 - trapdoors no longer pop off when their attachment block is removed, while redstone control still works;
 - boats stop on landing instead of breaking into planks and sticks;
 - doors and beds can be placed by clicking a side face;
@@ -19,21 +20,16 @@ Every tweak has its own toggle in the in-game configuration screen.
 
 ## Requirements
 
-EasyTweaks runs on Minecraft 1.7.10 with Forge 10.13.4.1614 and the GT New Horizons runtime stack. Every entry below is
-mandatory: the mod does not work without it.
+EasyTweaks runs on Minecraft 1.7.10 with Forge 10.13.4.1614. Every entry below is mandatory: the mod does not work
+without it.
 
 | Dependency | Minimum version | Manual download |
 | --- | --- | --- |
 | Minecraft Forge | 10.13.4.1614 | [Forge 1.7.10 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.7.10.html) |
-| lwjgl3ify | 3.1.1 | [Modrinth](https://modrinth.com/mod/lwjgl3ify) |
-| UniMixins | 0.3.2-all | [Modrinth](https://modrinth.com/mod/unimixins) |
-| GTNHLib | 0.12.17 | [Modrinth](https://modrinth.com/mod/gtnhlib) |
-| Hodgepodge | 2.8.23 | [Modrinth](https://modrinth.com/mod/hodgepodge) |
-| Angelica | 2.2.52 | [Modrinth](https://modrinth.com/mod/angelica) |
+| UniMixins | 0.3.2 | [GitHub releases](https://github.com/LegacyModdingMC/UniMixins/releases) |
 | MBUI | 2.1.0 | [GitHub releases](https://github.com/MarryBye/MBUI-1.7.10-GMRS/releases) |
 
-lwjgl3ify provides the Java 25 runtime and UniMixins provides Mixin; neither can be skipped. MBUI is our own
-library, so download the release jar rather than adding it as a Gradle dependency.
+Install MBUI together with any additional dependencies listed on its release page.
 
 ## Installation
 
@@ -43,7 +39,7 @@ library, so download the release jar rather than adding it as a Gradle dependenc
    [Releases](https://github.com/MarryBye/EasyTweaks-1.7.10-GMRS/releases). The plain jar is the playable one; the
    `-dev` and `-sources` jars are not.
 2. Put it in the `mods/` folder of the instance.
-3. Add every dependency from the table above to the same `mods/` folder.
+3. Add UniMixins and MBUI from the table above to the same `mods/` folder.
 4. Start the game with Forge 1.7.10.
 
 ### From source
@@ -55,10 +51,16 @@ library, so download the release jar rather than adding it as a Gradle dependenc
    ./gradlew build
    ```
 
-3. The playable jar is written to `build/libs/` as `EasyTweaks-<version>-1.7.10-GMRS.jar`. Gradle resolves the
-   dependencies from `dependencies.gradle`; assets are part of the repository, so the build downloads nothing else.
-   Do not place dependency jars in `libs/`.
+3. The playable jar is written to `build/libs/` as `EasyTweaks-<version>-1.7.10-GMRS.jar`. Gradle resolves MBUI and
+   UniMixins from JitPack using `dependencies.gradle`; assets are part of the repository, so the build downloads
+   nothing else. Do not place dependency jars in `libs/`.
 4. `./gradlew runClient` starts a development client with the dependencies already on the classpath.
+
+## Configuration
+
+All options are available in the in-game configuration screen opened from the Forge mod list. The screen is built on
+MBUI, stages changes until you press Apply, and saves the configuration file after applying. Debug Logging is off by
+default and writes diagnostic messages to the log when enabled.
 
 ## Chests and large chests
 
@@ -76,4 +78,4 @@ trapdoor climbing, thin panes and several fixes. EasyTweaks does not duplicate t
 
 ## License
 
-See `LICENSE`.
+EasyTweaks is released under the MIT License. See [LICENSE](src/main/resources/LICENSE).

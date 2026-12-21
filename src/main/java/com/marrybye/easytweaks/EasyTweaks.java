@@ -6,7 +6,6 @@ import org.apache.logging.log4j.Logger;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 @Mod(
@@ -15,7 +14,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     name = EasyTweaks.NAME,
     guiFactory = "com.marrybye.easytweaks.client.EasyTweaksConfigScreenFactory",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:mbui;required-after:unimixins")
+    dependencies = "required-after:mbui@[2.1.0,);required-after:unimixins@[0.3.2,)")
 public class EasyTweaks {
 
     public static final String MODID = "easytweaks";
@@ -33,10 +32,5 @@ public class EasyTweaks {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         proxy.init(event);
-    }
-
-    @Mod.EventHandler
-    public void postInit(FMLPostInitializationEvent event) {
-        proxy.postInit(event);
     }
 }

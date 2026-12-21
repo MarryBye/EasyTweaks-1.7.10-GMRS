@@ -13,6 +13,8 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.easytweaks.Config;
+
 /**
  * Explicit large chest pairing for 1.7.10. Vanilla pairs a chest with every adjacent chest of the same block, which is
  * why the game refuses to place two single chests side by side. EasyTweaks keeps the pairing in the tile entity but
@@ -35,13 +37,8 @@ public final class ChestRules {
         return meta & 7;
     }
 
-    public static boolean isForcedSingle(int meta) {
+    private static boolean isForcedSingle(int meta) {
         return (meta & FORCED_SINGLE) != 0;
-    }
-
-    public static boolean isForcedSingle(TileEntityChest chest) {
-        World world = chest.getWorldObj();
-        return world != null && isForcedSingle(world.getBlockMetadata(chest.xCoord, chest.yCoord, chest.zCoord));
     }
 
     /** Recomputes the partner links for one chest. At most one partner is allowed and triples stay single. */
@@ -137,7 +134,7 @@ public final class ChestRules {
     }
 
     /** Returns the valid current partner, or null. Fields that no longer point at a real chest are ignored. */
-    public static TileEntityChest partner(TileEntityChest chest) {
+    private static TileEntityChest partner(TileEntityChest chest) {
         World world = chest.getWorldObj();
         if (world == null) {
             return null;
@@ -276,6 +273,14 @@ public final class ChestRules {
         }
 
         partner.adjacentChestChecked = true;
+        Config.debug(
+            "Linked chest at ({}, {}, {}) with ({}, {}, {})",
+            chest.xCoord,
+            chest.yCoord,
+            chest.zCoord,
+            partner.xCoord,
+            partner.yCoord,
+            partner.zCoord);
     }
 
     private static void clearLinks(TileEntityChest chest) {
