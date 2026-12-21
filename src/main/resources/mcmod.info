@@ -3,7 +3,7 @@
 	"modList": [{
 		"modid": "${modId}",
 		"name": "${modName}",
-		"description": "Small quality-of-life fixes for Minecraft 1.7.10: chests can be placed next to each other, sugar cane and plants accept more soils, cactus survives neighbouring blocks, trapdoors stay without support, boats no longer shatter on land, doors and beds can be placed from the side, and chest minecarts stop dropping an extra chest. Every tweak has an in-game toggle.",
+		"description": "Small quality-of-life fixes for Minecraft 1.7.10: chests can be placed next to each other, sugar cane and plants accept more soils, cactus survives neighbouring blocks, trapdoors stay without support, boats no longer shatter on land, doors and beds can be placed from the side, and broken chest minecarts drop one chest minecart with their contents. Every tweak has an in-game toggle.",
 		"version": "${modVersion}",
 		"mcversion": "${minecraftVersion}",
 		"url": "https://github.com/MarryBye/EasyTweaks-1.7.10-GMRS",

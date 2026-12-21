@@ -4,6 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemDoor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
@@ -17,7 +18,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.easytweaks.Config;
 
-/** Allows a door to be placed by clicking a side face, like the modern placement context. */
+/**
+ * Allows the vanilla wooden and iron doors to be placed by clicking a side face, like the modern placement context.
+ * Modded {@link ItemDoor} subclasses keep their own behaviour. Clicking a replaceable block targets that block
+ * directly, and the vertical bounds keep the two-block door inside the world.
+ */
 @Mixin(ItemDoor.class)
 public class MixinItemDoor {
 
@@ -27,7 +32,13 @@ public class MixinItemDoor {
     @Inject(method = "onItemUse", at = @At("HEAD"), cancellable = true)
     private void easyTweaks$placeFromSide(ItemStack stack, EntityPlayer player, World world, int x, int y, int z,
         int side, float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
-        if (!Config.enabled || !Config.doorsFromSide || side == 1) {
+        if (!Config.isEnabled() || !Config.isDoorsFromSide()) {
+            return;
+        }
+        if ((Object) this != Items.wooden_door && (Object) this != Items.iron_door) {
+            return;
+        }
+        if (side == 1 || side == 0) {
             return;
         }
         if (stack == null || stack.stackSize <= 0 || player == null) {
@@ -37,26 +48,30 @@ public class MixinItemDoor {
         int targetX = x;
         int targetY = y;
         int targetZ = z;
-        switch (side) {
-            case 0:
-                --targetY;
-                break;
-            case 2:
-                --targetZ;
-                break;
-            case 3:
-                ++targetZ;
-                break;
-            case 4:
-                --targetX;
-                break;
-            case 5:
-                ++targetX;
-                break;
-            default:
-                return;
+        if (!world.getBlock(x, y, z)
+            .isReplaceable(world, x, y, z)) {
+            switch (side) {
+                case 2:
+                    --targetZ;
+                    break;
+                case 3:
+                    ++targetZ;
+                    break;
+                case 4:
+                    --targetX;
+                    break;
+                case 5:
+                    ++targetX;
+                    break;
+                default:
+                    return;
+            }
         }
 
+        if (targetY < 1 || targetY >= 255) {
+            cir.setReturnValue(false);
+            return;
+        }
         if (!player.canPlayerEdit(targetX, targetY, targetZ, side, stack)
             || !player.canPlayerEdit(targetX, targetY + 1, targetZ, side, stack)) {
             cir.setReturnValue(false);
@@ -64,10 +79,7 @@ public class MixinItemDoor {
         }
 
         Block door = doorMaterial == Material.wood ? Blocks.wooden_door : Blocks.iron_door;
-        if (!World.doesBlockHaveSolidTopSurface(world, targetX, targetY - 1, targetZ)
-            || !door.canPlaceBlockAt(world, targetX, targetY, targetZ)
-            || !world.getBlock(targetX, targetY + 1, targetZ)
-                .isReplaceable(world, targetX, targetY + 1, targetZ)) {
+        if (!door.canPlaceBlockAt(world, targetX, targetY, targetZ)) {
             cir.setReturnValue(false);
             return;
         }

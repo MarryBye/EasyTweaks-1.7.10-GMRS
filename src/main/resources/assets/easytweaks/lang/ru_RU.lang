@@ -12,7 +12,7 @@ config.easytweaks.enabled.tooltip=Полностью включает или в�
 config.easytweaks.chestsAllowAdjacent=Сундуки вплотную
 config.easytweaks.chestsAllowAdjacent.tooltip=Сундуки можно ставить рядом с любыми сундуками. В большой сундук сливаются только два сундука с одинаковым поворотом; третий остаётся одиночным.
 config.easytweaks.chestsSneakToSeparate=Приседание для одиночного сундука
-config.easytweaks.chestsSneakToSeparate.tooltip=Установка сундука с зажатым Shift оставляет его одиночным, даже рядом с подходящим сундуком.
+config.easytweaks.chestsSneakToSeparate.tooltip=Установка сундука с зажатым Shift оставляет его одиночным, даже рядом с подходящим сундуком. Работает только при включённой опции «Сундуки вплотную».
 
 config.easytweaks.sugarCaneAnySoil=Тростник на любой земле
 config.easytweaks.sugarCaneAnySoil.tooltip=Тростник можно ставить на мицелий и на модовые блоки, зарегистрированные как dirt или sand в OreDictionary. Вода рядом всё ещё нужна.
@@ -34,7 +34,7 @@ config.easytweaks.bedsNeedSupport.tooltip=Требовать твёрдый бл
 config.easytweaks.boatsDontCrash=Лодки не разбиваются
 config.easytweaks.boatsDontCrash.tooltip=Лодка останавливается при ударе о берег, а не разбивается на три доски и две палки.
 config.easytweaks.minecartChestNoExtraChest=Исправление вагонетки с сундуком
-config.easytweaks.minecartChestNoExtraChest.tooltip=Разрушенная вагонетка с сундуком больше не выдаёт лишний сундук вдобавок к самой вагонетке.
+config.easytweaks.minecartChestNoExtraChest.tooltip=Разрушенная вагонетка с сундуком выдаёт одну вагонетку с сундуком и всем содержимым, а не вагонетку и отдельный сундук.
 
 config.easytweaks.debugLogging=Отладочные логи
 config.easytweaks.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).

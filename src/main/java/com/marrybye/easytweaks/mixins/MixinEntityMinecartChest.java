@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.marrybye.easytweaks.Config;
 
-/** Removes the extra chest that a broken chest minecart drops, matching 1.19 and later. */
+/** Removes the extra chest that a broken chest minecart used to drop next to the standalone minecart item. */
 @Mixin(EntityMinecartChest.class)
 public class MixinEntityMinecartChest {
 
@@ -20,7 +20,7 @@ public class MixinEntityMinecartChest {
             value = "INVOKE",
             target = "Lnet/minecraft/entity/item/EntityMinecartChest;func_145778_a(Lnet/minecraft/item/Item;IF)Lnet/minecraft/entity/item/EntityItem;"))
     private EntityItem easyTweaks$noExtraChest(EntityMinecartChest minecart, Item item, int size, float offset) {
-        if (Config.enabled && Config.minecartChestNoExtraChest) {
+        if (Config.isEnabled() && Config.isMinecartChestNoExtraChest()) {
             return null;
         }
         return minecart.func_145778_a(item, size, offset);

@@ -2,7 +2,6 @@ package com.marrybye.easytweaks.mixins;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockReed;
-import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -21,12 +20,12 @@ public class MixinBlockReed {
 
     @Inject(method = "canPlaceBlockAt", at = @At("HEAD"), cancellable = true)
     private void easyTweaks$allowSoils(World world, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
-        if (!Config.enabled || !Config.sugarCaneAnySoil) {
+        if (!Config.isEnabled() || !Config.isSugarCaneAnySoil()) {
             return;
         }
 
         Block soil = world.getBlock(x, y - 1, z);
-        if (soil == Blocks.reeds) {
+        if (soil == (Object) this) {
             cir.setReturnValue(true);
             return;
         }

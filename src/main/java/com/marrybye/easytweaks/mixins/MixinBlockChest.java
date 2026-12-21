@@ -23,8 +23,8 @@ import com.marrybye.easytweaks.common.chest.ChestRules;
 
 /**
  * Lets two chests sit next to each other without forcing a large chest. Pairing is explicit: two chests merge only when
- * they face the same way, sit on the left/right axis and are not already part of a pair. Sneaking keeps the new chest
- * single through the metadata bit in {@link ChestRules#FORCED_SINGLE}.
+ * they face the same way, sit on the left/right axis and the neighbour is still single. Sneaking keeps the new chest
+ * single for that placement only.
  */
 @Mixin(BlockChest.class)
 public class MixinBlockChest {
@@ -35,7 +35,7 @@ public class MixinBlockChest {
 
     @Inject(method = "canPlaceBlockAt", at = @At("HEAD"), cancellable = true)
     private void easyTweaks$canPlaceBlockAt(World world, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
-        if (!Config.enabled || !Config.chestsAllowAdjacent) {
+        if (!Config.isEnabled() || !Config.isChestsAllowAdjacent()) {
             return;
         }
         cir.setReturnValue(
@@ -46,7 +46,7 @@ public class MixinBlockChest {
     @Inject(method = "onBlockPlacedBy", at = @At("HEAD"), cancellable = true)
     private void easyTweaks$onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn,
         CallbackInfo ci) {
-        if (!Config.enabled || !Config.chestsAllowAdjacent) {
+        if (!Config.isEnabled() || !Config.isChestsAllowAdjacent()) {
             return;
         }
 
@@ -62,10 +62,10 @@ public class MixinBlockChest {
             facing = 4;
         }
 
-        boolean forcedSingle = Config.chestsSneakToSeparate && placer instanceof EntityPlayer
+        boolean sneaking = Config.isChestsSneakToSeparate() && placer instanceof EntityPlayer
             && ((EntityPlayer) placer).isSneaking();
-        world.setBlockMetadataWithNotify(x, y, z, facing | (forcedSingle ? ChestRules.FORCED_SINGLE : 0), 3);
-        Config.debug("Placed chest at ({}, {}, {}) facing {} forcedSingle {}", x, y, z, facing, forcedSingle);
+        world.setBlockMetadataWithNotify(x, y, z, facing, 3);
+        Config.debug("Placed chest at ({}, {}, {}) facing {} sneaking {}", x, y, z, facing, sneaking);
 
         TileEntity tileEntity = world.getTileEntity(x, y, z);
         if (tileEntity instanceof TileEntityChest) {
@@ -74,10 +74,10 @@ public class MixinBlockChest {
                 chest.func_145976_a(itemIn.getDisplayName());
             }
             chest.updateContainingBlockInfo();
-            chest.checkForAdjacentChests();
+            ChestRules.onChestPlaced(world, chest, facing, sneaking);
+        } else if (!world.isRemote) {
+            world.markBlockForUpdate(x, y, z);
         }
-
-        refreshNeighbours(world, x, y, z);
         ci.cancel();
     }
 
@@ -87,7 +87,11 @@ public class MixinBlockChest {
      */
     @Inject(method = "func_149954_e", at = @At("HEAD"), cancellable = true)
     private void easyTweaks$orientChest(World world, int x, int y, int z, CallbackInfo ci) {
-        if (!Config.enabled || !Config.chestsAllowAdjacent) {
+        if (!Config.isEnabled() || !Config.isChestsAllowAdjacent()) {
+            return;
+        }
+        if (world.isRemote) {
+            ci.cancel();
             return;
         }
 
@@ -105,9 +109,9 @@ public class MixinBlockChest {
         Block negativeX = world.getBlock(x - 1, y, z);
         Block positiveX = world.getBlock(x + 1, y, z);
 
-        if (negativeZ instanceof BlockChest || positiveZ instanceof BlockChest
-            || negativeX instanceof BlockChest
-            || positiveX instanceof BlockChest) {
+        if (negativeZ == (Object) this || positiveZ == (Object) this
+            || negativeX == (Object) this
+            || positiveX == (Object) this) {
             newFacing = adjacentFacing(world, x, y, z);
         }
 
@@ -131,7 +135,7 @@ public class MixinBlockChest {
 
     @Inject(method = "setBlockBoundsBasedOnState", at = @At("HEAD"), cancellable = true)
     private void easyTweaks$setBlockBounds(IBlockAccess world, int x, int y, int z, CallbackInfo ci) {
-        if (!Config.enabled || !Config.chestsAllowAdjacent) {
+        if (!Config.isEnabled() || !Config.isChestsAllowAdjacent()) {
             return;
         }
 
@@ -164,18 +168,21 @@ public class MixinBlockChest {
 
     @Inject(method = "func_149951_m", at = @At("HEAD"), cancellable = true)
     private void easyTweaks$getInventory(World world, int x, int y, int z, CallbackInfoReturnable<IInventory> cir) {
-        if (!Config.enabled || !Config.chestsAllowAdjacent) {
+        if (!Config.isEnabled() || !Config.isChestsAllowAdjacent()) {
             return;
         }
         cir.setReturnValue(ChestRules.getInventory(world, x, y, z));
     }
 
-    private static int adjacentFacing(World world, int x, int y, int z) {
+    private int adjacentFacing(World world, int x, int y, int z) {
         int[][] offsets = new int[][] { { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } };
         for (int[] offset : offsets) {
-            Block block = world.getBlock(x + offset[0], y, z + offset[1]);
-            if (block instanceof BlockChest) {
-                int facing = ChestRules.facing(world.getBlockMetadata(x + offset[0], y, z + offset[1]));
+            int nx = x + offset[0];
+            int nz = z + offset[1];
+            Block block = world.getBlock(nx, y, nz);
+            if (block == (Object) this) {
+                int otherMeta = world.getBlockMetadata(nx, y, nz);
+                int facing = ChestRules.facing(otherMeta);
                 if (facing >= 2 && facing <= 5) {
                     return facing;
                 }
@@ -184,20 +191,12 @@ public class MixinBlockChest {
         return 0;
     }
 
-    private static void refreshNeighbours(World world, int x, int y, int z) {
-        refreshChest(world, x, y, z);
-        refreshChest(world, x, y, z - 1);
-        refreshChest(world, x, y, z + 1);
-        refreshChest(world, x - 1, y, z);
-        refreshChest(world, x + 1, y, z);
-    }
-
     private static void refreshChest(World world, int x, int y, int z) {
         TileEntity tileEntity = world.getTileEntity(x, y, z);
         if (tileEntity instanceof TileEntityChest) {
             TileEntityChest chest = (TileEntityChest) tileEntity;
             chest.updateContainingBlockInfo();
-            chest.checkForAdjacentChests();
+            ChestRules.refresh(chest);
         }
     }
 }

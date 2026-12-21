@@ -7,6 +7,12 @@ import net.minecraftforge.common.config.Configuration;
 /**
  * Single Forge configuration facade for EasyTweaks. Values are read once during preInit and written back by the in-game
  * configuration screen.
+ *
+ * <p>
+ * Gameplay code must query the effective getters ({@link #isEnabled()}, {@link #isChestsAllowAdjacent()} and so on)
+ * instead of reading the local fields directly. On a dedicated server the server sends its gameplay flags to the
+ * client when the player joins; the client then uses those effective values for the session while keeping its own
+ * local configuration file untouched. The override is cleared when the client disconnects.
  */
 public final class Config {
 
@@ -20,7 +26,7 @@ public final class Config {
     private static final String ENABLED_COMMENT = "Master switch for EasyTweaks.";
     private static final String DEBUG_COMMENT = "Write diagnostic messages to the log (off by default).";
     private static final String CHESTS_ALLOW_ADJACENT_COMMENT = "Allow chests to be placed next to any chest, not only when they form a valid large chest.";
-    private static final String CHESTS_SNEAK_COMMENT = "Sneaking while placing a chest keeps the new chest single, like modern Minecraft.";
+    private static final String CHESTS_SNEAK_COMMENT = "Sneaking while placing a chest keeps the new chest single, like modern Minecraft. Works only while chestsAllowAdjacent is enabled.";
     private static final String SUGAR_CANE_COMMENT = "Sugar cane may be placed on mycelium and on OreDictionary dirt and sand soils.";
     private static final String VEGETATION_COMMENT = "Flowers, saplings and tall grass may be placed on mycelium and OreDictionary dirt soils.";
     private static final String CACTUS_COMMENT = "Cactus no longer breaks when a solid block is placed next to it.";
@@ -29,9 +35,27 @@ public final class Config {
     private static final String BEDS_COMMENT = "Beds may be placed by clicking a side face instead of only the top face.";
     private static final String BEDS_SUPPORT_COMMENT = "Require a solid block below both bed halves. Off matches modern floating beds.";
     private static final String BOATS_COMMENT = "Boats stop on landing instead of breaking into planks and sticks.";
-    private static final String MINECART_COMMENT = "Breaking a minecart with chest no longer drops an extra chest.";
+    private static final String MINECART_COMMENT = "Breaking a minecart with chest drops one chest minecart with its contents, not a minecart plus a separate chest.";
+
+    private static final int BIT_ENABLED = 1 << 0;
+    private static final int BIT_CHESTS_ALLOW_ADJACENT = 1 << 1;
+    private static final int BIT_CHESTS_SNEAK = 1 << 2;
+    private static final int BIT_SUGAR_CANE = 1 << 3;
+    private static final int BIT_VEGETATION = 1 << 4;
+    private static final int BIT_CACTUS = 1 << 5;
+    private static final int BIT_TRAPDOOR = 1 << 6;
+    private static final int BIT_DOORS = 1 << 7;
+    private static final int BIT_BEDS_FROM_SIDE = 1 << 8;
+    private static final int BIT_BEDS_NEED_SUPPORT = 1 << 9;
+    private static final int BIT_BOATS = 1 << 10;
+    private static final int BIT_MINECART = 1 << 11;
+    private static final int SYNC_MASK = (1 << 12) - 1;
 
     private static Configuration configuration;
+    /** Bit mask sent by a dedicated server, or -1 when no server override is active. */
+    private static int serverMask = -1;
+
+    // Local, file-backed values. Gameplay code must use the effective getters below so a server override applies.
 
     /** Master switch for every tweak in the mod. */
     public static boolean enabled = true;
@@ -41,7 +65,10 @@ public final class Config {
     // Chests
     /** Allow chests to be placed next to any chest, not only when they form a valid large chest. */
     public static boolean chestsAllowAdjacent = true;
-    /** Sneaking while placing a chest keeps the new chest single, like modern Minecraft. */
+    /**
+     * Sneaking while placing a chest keeps the new chest single, like modern Minecraft. Works only with
+     * chestsAllowAdjacent.
+     */
     public static boolean chestsSneakToSeparate = true;
 
     // Plants
@@ -67,10 +94,92 @@ public final class Config {
     // Entities
     /** Boats stop on landing instead of breaking into planks and sticks. */
     public static boolean boatsDontCrash = true;
-    /** Breaking a minecart with chest no longer drops an extra chest. */
+    /**
+     * Breaking a minecart with chest drops one chest minecart with its contents, not a minecart plus a separate chest.
+     */
     public static boolean minecartChestNoExtraChest = true;
 
     private Config() {}
+
+    public static boolean isEnabled() {
+        return effective(BIT_ENABLED, enabled);
+    }
+
+    public static boolean isChestsAllowAdjacent() {
+        return effective(BIT_CHESTS_ALLOW_ADJACENT, chestsAllowAdjacent);
+    }
+
+    public static boolean isChestsSneakToSeparate() {
+        return effective(BIT_CHESTS_SNEAK, chestsSneakToSeparate);
+    }
+
+    public static boolean isSugarCaneAnySoil() {
+        return effective(BIT_SUGAR_CANE, sugarCaneAnySoil);
+    }
+
+    public static boolean isVegetationAnySoil() {
+        return effective(BIT_VEGETATION, vegetationAnySoil);
+    }
+
+    public static boolean isCactusIgnoresNeighbors() {
+        return effective(BIT_CACTUS, cactusIgnoresNeighbors);
+    }
+
+    public static boolean isTrapdoorsStayWithoutSupport() {
+        return effective(BIT_TRAPDOOR, trapdoorsStayWithoutSupport);
+    }
+
+    public static boolean isDoorsFromSide() {
+        return effective(BIT_DOORS, doorsFromSide);
+    }
+
+    public static boolean isBedsFromSide() {
+        return effective(BIT_BEDS_FROM_SIDE, bedsFromSide);
+    }
+
+    public static boolean isBedsNeedSupport() {
+        return effective(BIT_BEDS_NEED_SUPPORT, bedsNeedSupport);
+    }
+
+    public static boolean isBoatsDontCrash() {
+        return effective(BIT_BOATS, boatsDontCrash);
+    }
+
+    public static boolean isMinecartChestNoExtraChest() {
+        return effective(BIT_MINECART, minecartChestNoExtraChest);
+    }
+
+    private static boolean effective(int bit, boolean local) {
+        return serverMask < 0 ? local : (serverMask & bit) != 0;
+    }
+
+    /** Builds the gameplay flag mask sent from the server. Debug logging is client-local and never synced. */
+    public static int getSyncMask() {
+        int mask = 0;
+        if (enabled) mask |= BIT_ENABLED;
+        if (chestsAllowAdjacent) mask |= BIT_CHESTS_ALLOW_ADJACENT;
+        if (chestsSneakToSeparate) mask |= BIT_CHESTS_SNEAK;
+        if (sugarCaneAnySoil) mask |= BIT_SUGAR_CANE;
+        if (vegetationAnySoil) mask |= BIT_VEGETATION;
+        if (cactusIgnoresNeighbors) mask |= BIT_CACTUS;
+        if (trapdoorsStayWithoutSupport) mask |= BIT_TRAPDOOR;
+        if (doorsFromSide) mask |= BIT_DOORS;
+        if (bedsFromSide) mask |= BIT_BEDS_FROM_SIDE;
+        if (bedsNeedSupport) mask |= BIT_BEDS_NEED_SUPPORT;
+        if (boatsDontCrash) mask |= BIT_BOATS;
+        if (minecartChestNoExtraChest) mask |= BIT_MINECART;
+        return mask;
+    }
+
+    /** Applies the dedicated server gameplay flag mask for the current client session. */
+    public static void applyServerMask(int mask) {
+        serverMask = mask & SYNC_MASK;
+    }
+
+    /** Restores the local configuration after disconnecting from a dedicated server. */
+    public static void clearServerMask() {
+        serverMask = -1;
+    }
 
     public static void debug(String message, Object... args) {
         if (debugLogging) {

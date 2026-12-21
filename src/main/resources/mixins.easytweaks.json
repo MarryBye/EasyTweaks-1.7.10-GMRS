@@ -7,15 +7,17 @@
     "compatibilityLevel": "JAVA_8",
     "mixins": [
         "BlockBoundsAccessor",
+        "MixinBlock",
         "MixinBlockCactus",
         "MixinBlockChest",
-        "MixinBlockBush",
         "MixinBlockReed",
         "MixinBlockTrapDoor",
         "MixinEntityBoat",
+        "MixinEntityMinecart",
         "MixinEntityMinecartChest",
         "MixinItemBed",
         "MixinItemDoor",
+        "MixinTileEntity",
         "MixinTileEntityChest"
     ],
     "client": [

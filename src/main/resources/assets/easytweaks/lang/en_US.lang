@@ -12,7 +12,7 @@ config.easytweaks.enabled.tooltip=Turns every tweak of the mod on or off.
 config.easytweaks.chestsAllowAdjacent=Place Chests Side By Side
 config.easytweaks.chestsAllowAdjacent.tooltip=Chests may be placed next to any chest. Two chests merge only when they face the same way and form a valid pair; a third chest stays single.
 config.easytweaks.chestsSneakToSeparate=Sneak To Keep Chests Single
-config.easytweaks.chestsSneakToSeparate.tooltip=Sneaking while placing a chest keeps the new chest separate, even next to a matching chest.
+config.easytweaks.chestsSneakToSeparate.tooltip=Sneaking while placing a chest keeps the new chest separate, even next to a matching chest. Only takes effect while Place Chests Side By Side is enabled.
 
 config.easytweaks.sugarCaneAnySoil=Sugar Cane On Any Dirt
 config.easytweaks.sugarCaneAnySoil.tooltip=Sugar cane may be placed on mycelium and on modded soils registered as dirt or sand in the OreDictionary. It still needs adjacent water.
@@ -34,7 +34,7 @@ config.easytweaks.bedsNeedSupport.tooltip=Require a solid block below both bed h
 config.easytweaks.boatsDontCrash=Boats Do Not Crash
 config.easytweaks.boatsDontCrash.tooltip=Boats stop on landing instead of breaking into three planks and two sticks.
 config.easytweaks.minecartChestNoExtraChest=Chest Minecart Fix
-config.easytweaks.minecartChestNoExtraChest.tooltip=Breaking a minecart with chest no longer drops an extra chest in addition to the minecart itself.
+config.easytweaks.minecartChestNoExtraChest.tooltip=Breaking a minecart with chest drops one chest minecart with all of its contents, not a minecart plus a separate chest.
 
 config.easytweaks.debugLogging=Debug Logging
 config.easytweaks.debugLogging.tooltip=Write diagnostic messages to the log (off by default).

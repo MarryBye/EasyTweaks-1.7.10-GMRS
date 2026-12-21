@@ -6,15 +6,17 @@ replacing vanilla systems:
 
 - chests can be placed next to any chest; only two chests with the same facing form a large chest, and sneaking keeps
   the new chest single;
-- sugar cane accepts mycelium and modded soils registered as dirt or sand in the OreDictionary;
-- flowers, saplings and tall grass accept mycelium and modded dirt;
+- sugar cane accepts mycelium and modded soils registered as dirt, grass or sand in the OreDictionary, including
+  metadata variants;
+- flowers, saplings, tall grass and double flowers accept mycelium and modded dirt, including metadata variants;
 - cactus no longer breaks when a block is placed next to it, a deliberate deviation because modern Minecraft still
   breaks it;
 - trapdoors no longer pop off when their attachment block is removed, while redstone control still works;
 - boats stop on landing instead of breaking into planks and sticks;
 - doors and beds can be placed by clicking a side face;
 - beds can float like in modern Minecraft, with an option to require a floor under both halves;
-- a broken minecart with chest no longer drops an extra chest.
+- a broken minecart with chest drops one chest minecart with all of its contents instead of a plain minecart and a
+  separate chest.
 
 Every tweak has its own toggle in the in-game configuration screen.
 
@@ -62,13 +64,21 @@ All options are available in the in-game configuration screen opened from the Fo
 MBUI, stages changes until you press Apply, and saves the configuration file after applying. Debug Logging is off by
 default and writes diagnostic messages to the log when enabled.
 
+On a dedicated server the server sends its gameplay settings to each joining client. The client uses those effective
+values for the session so placement checks and rendering match the server, then restores its own local settings after
+disconnecting. The local configuration file is not overwritten. Debug Logging stays client-local. Sneak To Keep Chests
+Single works together with Place Chests Side By Side and has no effect while that option is off. Beds Need A Floor and
+Place Beds From The Side are independent toggles.
+
 ## Chests and large chests
 
 Vanilla 1.7.10 refuses to place a chest next to a large chest or next to a chest with a different facing. EasyTweaks
-relaxes the placement check and stores the pair explicitly in the chest tile entity. A chest merges only with one
-same-facing chest on its left or right axis; a third chest stays single. Sneaking while placing stores a flag in the
-high metadata bit, so the chest stays single after a reload. The renderer, bounds, GUI and comparator all use the
-explicit pair, not raw block adjacency.
+relaxes the placement check and stores the pair explicitly in the chest tile entity, including the partner side in NBT
+and synced to clients. A new non-sneaking chest merges with the clockwise same-facing single neighbour first, otherwise
+the other side. A neighbour that is already part of a pair is skipped, so a third chest next to a pair stays single
+while a fourth chest next to it can form a second large chest right beside the first. Sneaking keeps the new chest
+single for that placement only; a later normal chest can still merge with it. The renderer, bounds, GUI and comparator
+all use the explicit pair, not raw block adjacency.
 
 ## Compatibility
 

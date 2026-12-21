@@ -1,20 +1,20 @@
 package com.marrybye.easytweaks.mixins.client;
 
 import net.minecraft.client.renderer.tileentity.TileEntityChestRenderer;
-import net.minecraft.tileentity.TileEntityChest;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
-/** The forced-single flag lives in the high metadata bit, so the chest renderer must use the low three bits. */
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+
+/** Legacy EasyTweaks metadata bit 8 is ignored, so the chest renderer must use only the low three facing bits. */
 @Mixin(TileEntityChestRenderer.class)
 public class MixinTileEntityChestRenderer {
 
-    @Redirect(
+    @ModifyExpressionValue(
         method = "renderTileEntityAt",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/tileentity/TileEntityChest;getBlockMetadata()I"))
-    private int easyTweaks$maskMetadata(TileEntityChest chest) {
-        return chest.getBlockMetadata() & 7;
+    private int easyTweaks$maskMetadata(int original) {
+        return original & 7;
     }
 }
