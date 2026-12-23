@@ -11,6 +11,8 @@ replacing vanilla systems:
 - flowers, saplings, tall grass and double flowers accept mycelium and modded dirt, including metadata variants;
 - cactus no longer breaks when a block is placed next to it, a deliberate deviation because modern Minecraft still
   breaks it;
+- Biomes O' Plenty leaves survive up to six blocks from a log, like modern leaves, so the wide crowns of its cherries
+  no longer fall apart after generation;
 - trapdoors no longer pop off when their attachment block is removed, while redstone control still works;
 - boats stop on landing instead of breaking into planks and sticks;
 - doors and beds can be placed by clicking a side face;

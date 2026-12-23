@@ -30,6 +30,7 @@ public final class Config {
     private static final String SUGAR_CANE_COMMENT = "Sugar cane may be placed on mycelium and on OreDictionary dirt and sand soils.";
     private static final String VEGETATION_COMMENT = "Flowers, saplings and tall grass may be placed on mycelium and OreDictionary dirt soils.";
     private static final String CACTUS_COMMENT = "Cactus no longer breaks when a solid block is placed next to it.";
+    private static final String LEAVES_COMMENT = "Biomes O' Plenty leaves survive up to six blocks from a log, like modern leaves, so wide crowns do not fall apart.";
     private static final String TRAPDOOR_COMMENT = "Trapdoors stay in place when the block they are attached to is removed.";
     private static final String DOORS_COMMENT = "Doors may be placed by clicking a side face instead of only the top face.";
     private static final String BEDS_COMMENT = "Beds may be placed by clicking a side face instead of only the top face.";
@@ -49,7 +50,8 @@ public final class Config {
     private static final int BIT_BEDS_NEED_SUPPORT = 1 << 9;
     private static final int BIT_BOATS = 1 << 10;
     private static final int BIT_MINECART = 1 << 11;
-    private static final int SYNC_MASK = (1 << 12) - 1;
+    private static final int BIT_LEAVES = 1 << 12;
+    private static final int SYNC_MASK = (1 << 13) - 1;
 
     private static Configuration configuration;
     /** Bit mask sent by a dedicated server, or -1 when no server override is active. */
@@ -78,6 +80,8 @@ public final class Config {
     public static boolean vegetationAnySoil = true;
     /** Cactus no longer breaks when a solid block is placed next to it. */
     public static boolean cactusIgnoresNeighbors = true;
+    /** Biomes O' Plenty leaves survive up to six blocks from a log, like modern leaves. */
+    public static boolean leavesModernDecay = true;
 
     // Blocks
     /** Trapdoors stay in place when the block they are attached to is removed. */
@@ -125,6 +129,10 @@ public final class Config {
         return effective(BIT_CACTUS, cactusIgnoresNeighbors);
     }
 
+    public static boolean isLeavesModernDecay() {
+        return effective(BIT_LEAVES, leavesModernDecay);
+    }
+
     public static boolean isTrapdoorsStayWithoutSupport() {
         return effective(BIT_TRAPDOOR, trapdoorsStayWithoutSupport);
     }
@@ -162,6 +170,7 @@ public final class Config {
         if (sugarCaneAnySoil) mask |= BIT_SUGAR_CANE;
         if (vegetationAnySoil) mask |= BIT_VEGETATION;
         if (cactusIgnoresNeighbors) mask |= BIT_CACTUS;
+        if (leavesModernDecay) mask |= BIT_LEAVES;
         if (trapdoorsStayWithoutSupport) mask |= BIT_TRAPDOOR;
         if (doorsFromSide) mask |= BIT_DOORS;
         if (bedsFromSide) mask |= BIT_BEDS_FROM_SIDE;
@@ -203,6 +212,7 @@ public final class Config {
             .getBoolean("vegetationAnySoil", PLANTS, vegetationAnySoil, VEGETATION_COMMENT);
         cactusIgnoresNeighbors = configuration
             .getBoolean("cactusIgnoresNeighbors", PLANTS, cactusIgnoresNeighbors, CACTUS_COMMENT);
+        leavesModernDecay = configuration.getBoolean("leavesModernDecay", PLANTS, leavesModernDecay, LEAVES_COMMENT);
 
         trapdoorsStayWithoutSupport = configuration
             .getBoolean("trapdoorsStayWithoutSupport", BLOCKS, trapdoorsStayWithoutSupport, TRAPDOOR_COMMENT);
@@ -242,6 +252,8 @@ public final class Config {
             .set(vegetationAnySoil);
         configuration.get(PLANTS, "cactusIgnoresNeighbors", true, CACTUS_COMMENT)
             .set(cactusIgnoresNeighbors);
+        configuration.get(PLANTS, "leavesModernDecay", true, LEAVES_COMMENT)
+            .set(leavesModernDecay);
 
         configuration.get(BLOCKS, "trapdoorsStayWithoutSupport", true, TRAPDOOR_COMMENT)
             .set(trapdoorsStayWithoutSupport);

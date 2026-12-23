@@ -20,6 +20,8 @@ config.easytweaks.vegetationAnySoil=Plants On Any Dirt
 config.easytweaks.vegetationAnySoil.tooltip=Flowers, saplings and tall grass may be placed on mycelium and on modded dirt.
 config.easytweaks.cactusIgnoresNeighbors=Cactus Ignores Neighbours
 config.easytweaks.cactusIgnoresNeighbors.tooltip=Cactus no longer breaks when a block is placed next to it. This is a deliberate change: modern Minecraft still breaks the cactus.
+config.easytweaks.leavesModernDecay=Wide Tree Crowns
+config.easytweaks.leavesModernDecay.tooltip=Biomes O' Plenty leaves survive up to six blocks from a log, like modern leaves. Otherwise the wide crowns of its cherries and other large trees slowly fall apart.
 
 config.easytweaks.trapdoorsStayWithoutSupport=Trapdoors Without Support
 config.easytweaks.trapdoorsStayWithoutSupport.tooltip=Removing the block behind a trapdoor no longer breaks the trapdoor. Redstone control still works.

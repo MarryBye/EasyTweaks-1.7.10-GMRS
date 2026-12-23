@@ -20,6 +20,8 @@ config.easytweaks.vegetationAnySoil=Растения на любой земле
 config.easytweaks.vegetationAnySoil.tooltip=Цветы, саженцы и высокую траву можно ставить на мицелий и модовую землю.
 config.easytweaks.cactusIgnoresNeighbors=Кактус не боится соседей
 config.easytweaks.cactusIgnoresNeighbors.tooltip=Кактус больше не ломается, если рядом поставить блок. Это осознанное изменение: в современном Minecraft кактус по-прежнему ломается.
+config.easytweaks.leavesModernDecay=Широкие кроны
+config.easytweaks.leavesModernDecay.tooltip=Листва Biomes O' Plenty живёт до шести блоков от бревна, как в современной игре. Иначе широкие кроны вишен и других больших деревьев постепенно осыпаются.
 
 config.easytweaks.trapdoorsStayWithoutSupport=Люки без опоры
 config.easytweaks.trapdoorsStayWithoutSupport.tooltip=Удаление блока за люком больше не ломает люк. Управление редстоуном сохраняется.

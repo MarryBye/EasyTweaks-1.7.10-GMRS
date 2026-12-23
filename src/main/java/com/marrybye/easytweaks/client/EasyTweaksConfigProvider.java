@@ -75,6 +75,13 @@ public class EasyTweaksConfigProvider implements MbConfigScreenProvider {
             () -> Config.cactusIgnoresNeighbors,
             value -> Config.cactusIgnoresNeighbors = value,
             true);
+        builder.bool(
+            plants,
+            "config.easytweaks.leavesModernDecay",
+            "config.easytweaks.leavesModernDecay.tooltip",
+            () -> Config.leavesModernDecay,
+            value -> Config.leavesModernDecay = value,
+            true);
 
         MbConfigCategory blocks = builder
             .category("blocks", "config.easytweaks.category.blocks", UiIcons.CRAFTING_TABLE);
