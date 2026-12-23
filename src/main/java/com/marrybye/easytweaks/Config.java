@@ -37,6 +37,10 @@ public final class Config {
     private static final String BEDS_SUPPORT_COMMENT = "Require a solid block below both bed halves. Off matches modern floating beds.";
     private static final String BOATS_COMMENT = "Boats stop on landing instead of breaking into planks and sticks.";
     private static final String MINECART_COMMENT = "Breaking a minecart with chest drops one chest minecart with its contents, not a minecart plus a separate chest.";
+    private static final String MOB_CAP_COMMENT = "Natural spawning checks the mob cap around the players for every chunk, like modern Minecraft, instead of once per pass. Applies to every mob type. Spawner blocks and raids are not affected.";
+
+    private static final String INFINITE_POTIONS_COMMENT = "Very long potion effects never run out and show the infinity sign, like infinite effects of modern Minecraft. Off keeps the countdown.";
+    private static final String INFINITE_POTION_HOURS_COMMENT = "Potion effects of at least this many hours are infinite. Needs infinitePotions. Use the same value on the server and the client.";
 
     private static final int BIT_ENABLED = 1 << 0;
     private static final int BIT_CHESTS_ALLOW_ADJACENT = 1 << 1;
@@ -102,6 +106,15 @@ public final class Config {
      * Breaking a minecart with chest drops one chest minecart with its contents, not a minecart plus a separate chest.
      */
     public static boolean minecartChestNoExtraChest = true;
+    /** Natural spawning checks the mob cap around the players for every chunk instead of once per pass. */
+    public static boolean modernMobCap = true;
+    /** Very long potion effects never run out and show the infinity sign. */
+    public static boolean infinitePotions = true;
+    /**
+     * Length from which an effect is infinite. Mods use 999999 ticks (almost 14 hours) and more for permanent effects,
+     * while real timers stay below 8 hours.
+     */
+    public static int infinitePotionHours = 10;
 
     private Config() {}
 
@@ -155,6 +168,16 @@ public final class Config {
 
     public static boolean isMinecartChestNoExtraChest() {
         return effective(BIT_MINECART, minecartChestNoExtraChest);
+    }
+
+    /** Runs only on the server that owns the world, so the value is not synced. */
+    public static boolean isModernMobCap() {
+        return enabled && modernMobCap;
+    }
+
+    /** The server keeps the effects and the client only shows them, each by its own value. */
+    public static boolean isInfinitePotions() {
+        return enabled && infinitePotions;
     }
 
     private static boolean effective(int bit, boolean local) {
@@ -224,6 +247,11 @@ public final class Config {
         boatsDontCrash = configuration.getBoolean("boatsDontCrash", ENTITIES, boatsDontCrash, BOATS_COMMENT);
         minecartChestNoExtraChest = configuration
             .getBoolean("minecartChestNoExtraChest", ENTITIES, minecartChestNoExtraChest, MINECART_COMMENT);
+        modernMobCap = configuration.getBoolean("modernMobCap", ENTITIES, modernMobCap, MOB_CAP_COMMENT);
+        infinitePotions = configuration
+            .getBoolean("infinitePotions", ENTITIES, infinitePotions, INFINITE_POTIONS_COMMENT);
+        infinitePotionHours = configuration
+            .getInt("infinitePotionHours", ENTITIES, infinitePotionHours, 1, 277, INFINITE_POTION_HOURS_COMMENT);
 
         if (configuration.hasChanged()) {
             configuration.save();
@@ -269,6 +297,12 @@ public final class Config {
             .set(boatsDontCrash);
         configuration.get(ENTITIES, "minecartChestNoExtraChest", true, MINECART_COMMENT)
             .set(minecartChestNoExtraChest);
+        configuration.get(ENTITIES, "modernMobCap", true, MOB_CAP_COMMENT)
+            .set(modernMobCap);
+        configuration.get(ENTITIES, "infinitePotions", true, INFINITE_POTIONS_COMMENT)
+            .set(infinitePotions);
+        configuration.get(ENTITIES, "infinitePotionHours", 10, INFINITE_POTION_HOURS_COMMENT, 1, 277)
+            .set(infinitePotionHours);
 
         configuration.save();
         debug("Configuration saved");

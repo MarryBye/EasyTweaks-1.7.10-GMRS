@@ -37,6 +37,16 @@ config.easytweaks.boatsDontCrash=Лодки не разбиваются
 config.easytweaks.boatsDontCrash.tooltip=Лодка останавливается при ударе о берег, а не разбивается на три доски и две палки.
 config.easytweaks.minecartChestNoExtraChest=Исправление вагонетки с сундуком
 config.easytweaks.minecartChestNoExtraChest.tooltip=Разрушенная вагонетка с сундуком выдаёт одну вагонетку с сундуком и всем содержимым, а не вагонетку и отдельный сундук.
+config.easytweaks.modernMobCap=Современный лимит мобов
+config.easytweaks.modernMobCap.tooltip=Лимит мобов вокруг игроков проверяется для каждого чанка, поэтому пещеры и поверхность больше не заполняются сверх него. Действует на всех мобов при естественном появлении. Блоки-спавнеры и рейды не затрагиваются.
+config.easytweaks.infinitePotions=Бесконечные эффекты зелий
+config.easytweaks.infinitePotions.tooltip=Очень долгие эффекты не заканчиваются и показывают знак бесконечности вместо огромного числа.
+config.easytweaks.infinitePotionHours=Бесконечные от (часов)
+config.easytweaks.infinitePotionHours.tooltip=Эффекты такой длительности и дольше считаются бесконечными. На сервере укажите то же значение.
+
+commands.easytweaks.sleeppercentage.usage=/sleeppercentage [процент]
+commands.easytweaks.sleeppercentage.query=Чтобы пропустить ночь, должны спать %s%% игроков
+commands.easytweaks.sleeppercentage.success=Теперь, чтобы пропустить ночь, должны спать %s%% игроков
 
 config.easytweaks.debugLogging=Отладочные логи
 config.easytweaks.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).

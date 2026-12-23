@@ -132,6 +132,29 @@ public class EasyTweaksConfigProvider implements MbConfigScreenProvider {
             () -> Config.minecartChestNoExtraChest,
             value -> Config.minecartChestNoExtraChest = value,
             true);
+        builder.bool(
+            entities,
+            "config.easytweaks.modernMobCap",
+            "config.easytweaks.modernMobCap.tooltip",
+            () -> Config.modernMobCap,
+            value -> Config.modernMobCap = value,
+            true);
+        builder.bool(
+            entities,
+            "config.easytweaks.infinitePotions",
+            "config.easytweaks.infinitePotions.tooltip",
+            () -> Config.infinitePotions,
+            value -> Config.infinitePotions = value,
+            true);
+        builder.integer(
+            entities,
+            "config.easytweaks.infinitePotionHours",
+            "config.easytweaks.infinitePotionHours.tooltip",
+            () -> Config.infinitePotionHours,
+            value -> Config.infinitePotionHours = value,
+            10,
+            1,
+            277);
 
         builder.onSave(Config::save);
     }

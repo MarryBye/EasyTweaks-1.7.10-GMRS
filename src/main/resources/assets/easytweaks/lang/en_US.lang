@@ -37,6 +37,16 @@ config.easytweaks.boatsDontCrash=Boats Do Not Crash
 config.easytweaks.boatsDontCrash.tooltip=Boats stop on landing instead of breaking into three planks and two sticks.
 config.easytweaks.minecartChestNoExtraChest=Chest Minecart Fix
 config.easytweaks.minecartChestNoExtraChest.tooltip=Breaking a minecart with chest drops one chest minecart with all of its contents, not a minecart plus a separate chest.
+config.easytweaks.modernMobCap=Modern Mob Cap
+config.easytweaks.modernMobCap.tooltip=Natural spawning checks the mob cap around players for every chunk, so caves and the surface no longer fill with mobs far beyond the limit. Applies to every mob type. Spawner blocks and raids are not affected.
+config.easytweaks.infinitePotions=Infinite Potion Effects
+config.easytweaks.infinitePotions.tooltip=Very long potion effects never run out and show the infinity sign instead of a huge number.
+config.easytweaks.infinitePotionHours=Infinite From (Hours)
+config.easytweaks.infinitePotionHours.tooltip=Effects of at least this many hours count as infinite. On a server set the same value there.
+
+commands.easytweaks.sleeppercentage.usage=/sleeppercentage [percent]
+commands.easytweaks.sleeppercentage.query=Players who must sleep to skip the night: %s%%
+commands.easytweaks.sleeppercentage.success=Players who must sleep to skip the night is now %s%%
 
 config.easytweaks.debugLogging=Debug Logging
 config.easytweaks.debugLogging.tooltip=Write diagnostic messages to the log (off by default).

@@ -17,10 +17,14 @@
         "MixinEntityMinecartChest",
         "MixinItemBed",
         "MixinItemDoor",
+        "MixinPotionEffect",
+        "MixinSpawnerAnimals",
         "MixinTileEntity",
-        "MixinTileEntityChest"
+        "MixinTileEntityChest",
+        "MixinWorldServer"
     ],
     "client": [
+        "client.MixinPotion",
         "client.MixinTileEntityChestRenderer"
     ],
     "server": []

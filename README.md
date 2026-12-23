@@ -18,9 +18,13 @@ replacing vanilla systems:
 - doors and beds can be placed by clicking a side face;
 - beds can float like in modern Minecraft, with an option to require a floor under both halves;
 - a broken minecart with chest drops one chest minecart with all of its contents instead of a plain minecart and a
-  separate chest.
+  separate chest;
+- natural spawning respects the mob cap of modern Minecraft: 1.7.10 checks the cap once and then fills every chunk,
+  which can double the number of monsters in large caves;
+- very long potion effects are infinite and show ∞ instead of a time like 29826:09:42;
+- `/sleeppercentage` sets how many players must sleep to skip the night.
 
-Every tweak has its own toggle in the in-game configuration screen.
+Every tweak has its own toggle in the in-game configuration screen; the sleep share is set by the command.
 
 ## Requirements
 
@@ -71,6 +75,31 @@ values for the session so placement checks and rendering match the server, then 
 disconnecting. The local configuration file is not overwritten. Debug Logging stays client-local. Sneak To Keep Chests
 Single works together with Place Chests Side By Side and has no effect while that option is off. Beds Need A Floor and
 Place Beds From The Side are independent toggles.
+
+## Mob cap
+
+With Modern Mob Cap enabled a natural spawn needs a player within 128 blocks who has fewer mobs of that type around
+them than the vanilla cap: 70 monsters, 10 animals, 15 ambient and 5 water creatures. The rule applies to the mobs of
+every mod, including mobs that belong to no vanilla category. Hostile mobs always count as monsters, even when a mod
+lists them among animals or bats. Named, riding and leashed mobs take no place, as in modern versions. Mob spawner
+blocks, spawn eggs, raids and other direct spawns are never refused, but their mobs count towards the cap.
+
+## Infinite potion effects
+
+Mods for 1.7.10 imitate permanent effects with a huge duration. With Infinite Potion Effects enabled an effect of 10
+hours or more (configurable) never runs out and shows ∞, like infinite effects of modern Minecraft. This works for the
+effects of every mod, in the inventory, in tooltips and wherever a mod uses the vanilla duration text. Milk and other
+cures still remove the effect. `/effect <player> <id> 1000000` gives an infinite one. Shorter effects keep their timer.
+
+For effects longer than 27 minutes 1.7.10 does not send the real duration to the client. Hodgepodge fixes that
+(`fixLongPotionDuration`, on by default); without it the client shows `**:**`.
+
+## Sleeping
+
+`/sleeppercentage <percent>` (operators only) sets the share of players in a dimension who must sleep to skip the
+night, like the modern game rule `playersSleepingPercentage`, under which it is saved with the world. The default is
+100. At 0 one sleeping player is enough, above 100 the night cannot be skipped. Without an argument the command shows
+the current value.
 
 ## Chests and large chests
 
