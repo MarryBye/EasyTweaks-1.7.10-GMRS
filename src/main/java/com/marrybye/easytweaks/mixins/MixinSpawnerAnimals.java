@@ -51,11 +51,14 @@ public class MixinSpawnerAnimals {
             target = "Lnet/minecraft/world/SpawnerAnimals;canCreatureTypeSpawnAtLocation(Lnet/minecraft/entity/EnumCreatureType;Lnet/minecraft/world/World;III)Z"))
     private boolean easyTweaks$checkMobCap(EnumCreatureType type, World world, int x, int y, int z,
         Operation<Boolean> original) {
-        if (Config.isModernMobCap() && !MobCap.canSpawn(world, type, x + 0.5D, z + 0.5D)) return false;
+        if (Config.isModernMobCap()) {
+            if (!MobCap.canSpawn(world, type, x + 0.5D, z + 0.5D)) return false;
+            MobCap.setCurrentType(type);
+        }
         return original.call(type, world, x, y, z);
     }
 
-    /** A hostile mob from the list of animals or bats also needs room among the monsters. */
+    /** A hostile mob from the list of animals or bats also needs room among the monsters, and no kind takes it all. */
     @WrapOperation(
         method = "findChunksForSpawning",
         at = @At(
@@ -64,7 +67,8 @@ public class MixinSpawnerAnimals {
             remap = false))
     private Event.Result easyTweaks$checkHostileMob(EntityLiving mob, World world, float x, float y, float z,
         Operation<Event.Result> original) {
-        if (Config.isModernMobCap() && !MobCap.canSpawn(world, mob, x, z)) return Event.Result.DENY;
+        if (Config.isModernMobCap() && !MobCap.canSpawn(world, mob, x, z)
+            || Config.isFairMobShare() && !MobCap.hasFairShare(world, mob, x, y, z)) return Event.Result.DENY;
         return original.call(mob, world, x, y, z);
     }
 }

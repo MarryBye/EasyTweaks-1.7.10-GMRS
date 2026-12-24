@@ -141,6 +141,20 @@ public class EasyTweaksConfigProvider implements MbConfigScreenProvider {
             true);
         builder.bool(
             entities,
+            "config.easytweaks.fairMobShare",
+            "config.easytweaks.fairMobShare.tooltip",
+            () -> Config.fairMobShare,
+            value -> Config.fairMobShare = value,
+            true);
+        builder.bool(
+            entities,
+            "config.easytweaks.softerThaumcraftMobs",
+            "config.easytweaks.softerThaumcraftMobs.tooltip",
+            () -> Config.softerThaumcraftMobs,
+            value -> Config.softerThaumcraftMobs = value,
+            true);
+        builder.bool(
+            entities,
             "config.easytweaks.infinitePotions",
             "config.easytweaks.infinitePotions.tooltip",
             () -> Config.infinitePotions,

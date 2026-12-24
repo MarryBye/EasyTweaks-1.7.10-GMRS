@@ -21,6 +21,8 @@ replacing vanilla systems:
   separate chest;
 - natural spawning respects the mob cap of modern Minecraft: 1.7.10 checks the cap once and then fills every chunk,
   which can double the number of monsters in large caves;
+- one kind of mob cannot take the whole mob cap, so the mobs of all mods get their share;
+- champions and furious zombies of Thaumcraft 4 are closer to ordinary mobs, bosses stay as they are;
 - very long potion effects are infinite and show ∞ instead of a time like 29826:09:42;
 - `/sleeppercentage` sets how many players must sleep to skip the night.
 
@@ -83,6 +85,24 @@ them than the vanilla cap: 70 monsters, 10 animals, 15 ambient and 5 water creat
 every mod, including mobs that belong to no vanilla category. Hostile mobs always count as monsters, even when a mod
 lists them among animals or bats. Named, riding and leashed mobs take no place, as in modern versions. Mob spawner
 blocks, spawn eggs, raids and other direct spawns are never refused, but their mobs count towards the cap.
+
+Fair Mob Shares adds a rule that modern Minecraft does not have. One kind of mob takes at most twice the part of the cap
+that its weight in the spawn list gives it, and always at least one full pack. In the plains a zombie has 100 of 544, so
+up to 26 of the 70 monsters can be zombies. Without the rule the mobs that do not die by day, such as flying ones,
+slowly take the places of all others. Variants that replace a listed mob, such as husks, share its part. A place where
+only one or two kinds spawn, like the End or a Nether fortress, is not limited.
+
+## Thaumcraft mobs
+
+Thaumcraft 4 turns some ordinary mobs into champions such as an Undying Skeleton. They have 30 extra health and three
+times the damage, the Mighty ones twelve times. With Softer Thaumcraft Mobs enabled they have 10 extra health, a quarter
+more damage and Mighty ones almost twice the damage; their special abilities stay. The Furious Zombie that dark nodes
+summon has half its health and less than half its damage. Bosses and mobs that never despawn, like the guards of the Outer Lands key rooms,
+are not changed.
+
+Thaumcraft can also switch them off in `Thaumcraft.cfg`: `champion_mobs=false` leaves only a few champions in
+dangerous places, and `hard_mode_nodes=false` stops dark nodes from summoning zombies along with the other effects of
+that mode.
 
 ## Infinite potion effects
 

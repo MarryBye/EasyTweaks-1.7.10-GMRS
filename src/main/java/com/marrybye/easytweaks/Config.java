@@ -39,6 +39,10 @@ public final class Config {
     private static final String MINECART_COMMENT = "Breaking a minecart with chest drops one chest minecart with its contents, not a minecart plus a separate chest.";
     private static final String MOB_CAP_COMMENT = "Natural spawning checks the mob cap around the players for every chunk, like modern Minecraft, instead of once per pass. Applies to every mob type. Spawner blocks and raids are not affected.";
 
+    private static final String FAIR_SHARE_COMMENT = "One kind of mob takes at most twice the part of the mob cap that its spawn weight gives it, so mobs of one mod cannot crowd out all others. Needs modernMobCap. Spawner blocks, raids and zombie sieges are not affected.";
+
+    private static final String SOFTER_THAUMCRAFT_COMMENT = "Champions of Thaumcraft get 10 extra health instead of 30 and up to twice the damage instead of 3 to 12 times. The furious zombie of dark nodes has half its health and less than half its damage. Bosses and mobs that never despawn keep their strength.";
+
     private static final String INFINITE_POTIONS_COMMENT = "Very long potion effects never run out and show the infinity sign, like infinite effects of modern Minecraft. Off keeps the countdown.";
     private static final String INFINITE_POTION_HOURS_COMMENT = "Potion effects of at least this many hours are infinite. Needs infinitePotions. Use the same value on the server and the client.";
 
@@ -108,6 +112,10 @@ public final class Config {
     public static boolean minecartChestNoExtraChest = true;
     /** Natural spawning checks the mob cap around the players for every chunk instead of once per pass. */
     public static boolean modernMobCap = true;
+    /** One kind of mob cannot take the whole mob cap. Needs modernMobCap. */
+    public static boolean fairMobShare = true;
+    /** Champions and furious zombies of Thaumcraft are closer to ordinary mobs. */
+    public static boolean softerThaumcraftMobs = true;
     /** Very long potion effects never run out and show the infinity sign. */
     public static boolean infinitePotions = true;
     /**
@@ -173,6 +181,16 @@ public final class Config {
     /** Runs only on the server that owns the world, so the value is not synced. */
     public static boolean isModernMobCap() {
         return enabled && modernMobCap;
+    }
+
+    /** Runs only on the server that owns the world, so the value is not synced. */
+    public static boolean isFairMobShare() {
+        return isModernMobCap() && fairMobShare;
+    }
+
+    /** Runs only on the server that owns the world, so the value is not synced. */
+    public static boolean isSofterThaumcraftMobs() {
+        return enabled && softerThaumcraftMobs;
     }
 
     /** The server keeps the effects and the client only shows them, each by its own value. */
@@ -248,6 +266,9 @@ public final class Config {
         minecartChestNoExtraChest = configuration
             .getBoolean("minecartChestNoExtraChest", ENTITIES, minecartChestNoExtraChest, MINECART_COMMENT);
         modernMobCap = configuration.getBoolean("modernMobCap", ENTITIES, modernMobCap, MOB_CAP_COMMENT);
+        fairMobShare = configuration.getBoolean("fairMobShare", ENTITIES, fairMobShare, FAIR_SHARE_COMMENT);
+        softerThaumcraftMobs = configuration
+            .getBoolean("softerThaumcraftMobs", ENTITIES, softerThaumcraftMobs, SOFTER_THAUMCRAFT_COMMENT);
         infinitePotions = configuration
             .getBoolean("infinitePotions", ENTITIES, infinitePotions, INFINITE_POTIONS_COMMENT);
         infinitePotionHours = configuration
@@ -299,6 +320,10 @@ public final class Config {
             .set(minecartChestNoExtraChest);
         configuration.get(ENTITIES, "modernMobCap", true, MOB_CAP_COMMENT)
             .set(modernMobCap);
+        configuration.get(ENTITIES, "fairMobShare", true, FAIR_SHARE_COMMENT)
+            .set(fairMobShare);
+        configuration.get(ENTITIES, "softerThaumcraftMobs", true, SOFTER_THAUMCRAFT_COMMENT)
+            .set(softerThaumcraftMobs);
         configuration.get(ENTITIES, "infinitePotions", true, INFINITE_POTIONS_COMMENT)
             .set(infinitePotions);
         configuration.get(ENTITIES, "infinitePotionHours", 10, INFINITE_POTION_HOURS_COMMENT, 1, 277)

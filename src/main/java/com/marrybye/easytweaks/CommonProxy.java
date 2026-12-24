@@ -2,10 +2,13 @@ package com.marrybye.easytweaks;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.easytweaks.common.ThaumcraftMobs;
 import com.marrybye.easytweaks.network.NetworkHandler;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -32,6 +35,7 @@ public class CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(this);
+        if (Loader.isModLoaded("Thaumcraft")) MinecraftForge.EVENT_BUS.register(new ThaumcraftMobs());
     }
 
     public void init(FMLInitializationEvent event) {
