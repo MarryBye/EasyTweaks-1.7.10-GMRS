@@ -5,6 +5,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.easytweaks.common.ThaumcraftMobs;
+import com.marrybye.easytweaks.debug.DebugEventHandler;
 import com.marrybye.easytweaks.network.NetworkHandler;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -35,6 +36,9 @@ public class CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new DebugEventHandler());
         if (Loader.isModLoaded("Thaumcraft")) MinecraftForge.EVENT_BUS.register(new ThaumcraftMobs());
     }
 

@@ -24,7 +24,8 @@ replacing vanilla systems:
 - one kind of mob cannot take the whole mob cap, so the mobs of all mods get their share;
 - champions and furious zombies of Thaumcraft 4 are closer to ordinary mobs, bosses stay as they are;
 - very long potion effects are infinite and show ∞ instead of a time like 29826:09:42;
-- `/sleeppercentage` sets how many players must sleep to skip the night.
+- `/sleeppercentage` sets how many players must sleep to skip the night;
+- `/easytweaks` helps to test a world: faster growth and machines, faster mob spawning, removal of mobs.
 
 Every tweak has its own toggle in the in-game configuration screen; the sleep share is set by the command.
 
@@ -120,6 +121,21 @@ For effects longer than 27 minutes 1.7.10 does not send the real duration to the
 night, like the modern game rule `playersSleepingPercentage`, under which it is saved with the world. The default is
 100. At 0 one sleeping player is enough, above 100 the night cannot be skipped. Without an argument the command shows
 the current value.
+
+## Test commands
+
+`/easytweaks` is for operators only. The speeds are not saved: a restart of the server or world sets them back to 1.
+
+| Command | Effect |
+| --- | --- |
+| `/easytweaks status` | Shows both speeds and how much of the extra work the server has time for. |
+| `/easytweaks tickspeed <1-1000>` | Repeats random block ticks (crops, saplings, grass, snow, ice) and updates of tile entities such as furnaces. The world clock, scheduled block ticks, mobs and players keep their speed. |
+| `/easytweaks spawnspeed <1-1000>` | Repeats natural spawning and mob spawner blocks. Light, biome and mob cap rules still apply, so a full area stays full. |
+| `/easytweaks clearmobs [radius] [all]` | Removes mobs around you, without drops. The default radius is 128 blocks, any height. Farm animals go too. Villagers, bosses, pets, leashed and named mobs stay unless `all` is given. |
+
+The speeds apply to every dimension with players. Extra ticks take at most 35 ms of a server tick, so a speed that is too
+high for the machine is not reached in full, and `status` shows that. Rain and thunder run faster with `tickspeed` as
+well: lightning strikes more often.
 
 ## Chests and large chests
 

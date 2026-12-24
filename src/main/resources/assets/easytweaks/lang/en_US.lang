@@ -51,6 +51,11 @@ config.easytweaks.infinitePotionHours.tooltip=Effects of at least this many hour
 commands.easytweaks.sleeppercentage.usage=/sleeppercentage [percent]
 commands.easytweaks.sleeppercentage.query=Players who must sleep to skip the night: %s%%
 commands.easytweaks.sleeppercentage.success=Players who must sleep to skip the night is now %s%%
+commands.easytweaks.debug.usage=/easytweaks <status | tickspeed <1-1000> | spawnspeed <1-1000> | clearmobs [radius] [all]>
+commands.easytweaks.debug.status=Block and machine ticks: x%s, mob spawning: x%s. The server has time for %s%% of the extra work.
+commands.easytweaks.debug.tickspeed=Plants, block ticks and machines now run at x%s speed
+commands.easytweaks.debug.spawnspeed=Mob spawning now runs at x%s speed
+commands.easytweaks.debug.clearmobs=Removed %s mobs within %s blocks, kept %s (villagers, bosses, pets and named mobs)
 
 config.easytweaks.debugLogging=Debug Logging
 config.easytweaks.debugLogging.tooltip=Write diagnostic messages to the log (off by default).

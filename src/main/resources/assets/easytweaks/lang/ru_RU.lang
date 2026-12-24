@@ -51,6 +51,11 @@ config.easytweaks.infinitePotionHours.tooltip=Эффекты такой длит
 commands.easytweaks.sleeppercentage.usage=/sleeppercentage [процент]
 commands.easytweaks.sleeppercentage.query=Чтобы пропустить ночь, должны спать %s%% игроков
 commands.easytweaks.sleeppercentage.success=Теперь, чтобы пропустить ночь, должны спать %s%% игроков
+commands.easytweaks.debug.usage=/easytweaks <status | tickspeed <1-1000> | spawnspeed <1-1000> | clearmobs [радиус] [all]>
+commands.easytweaks.debug.status=Тики блоков и механизмов: x%s, спавн мобов: x%s. Сервер успевает выполнить %s%% добавочной работы.
+commands.easytweaks.debug.tickspeed=Растения, тики блоков и механизмы теперь ускорены в %s раз
+commands.easytweaks.debug.spawnspeed=Спавн мобов теперь ускорен в %s раз
+commands.easytweaks.debug.clearmobs=Удалено мобов: %s в радиусе %s блоков, оставлено: %s (жители, боссы, питомцы и мобы с именем)
 
 config.easytweaks.debugLogging=Отладочные логи
 config.easytweaks.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).

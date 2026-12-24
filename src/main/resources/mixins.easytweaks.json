@@ -21,7 +21,8 @@
         "MixinSpawnerAnimals",
         "MixinTileEntity",
         "MixinTileEntityChest",
-        "MixinWorldServer"
+        "MixinWorldServer",
+        "WorldServerInvoker"
     ],
     "client": [
         "client.MixinPotion",

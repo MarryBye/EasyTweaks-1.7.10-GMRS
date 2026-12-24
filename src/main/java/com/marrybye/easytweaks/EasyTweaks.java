@@ -4,6 +4,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.marrybye.easytweaks.common.CommandSleepPercentage;
+import com.marrybye.easytweaks.debug.CommandEasyTweaks;
+import com.marrybye.easytweaks.debug.DebugSpeed;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
@@ -40,5 +42,7 @@ public class EasyTweaks {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandSleepPercentage());
+        DebugSpeed.reset();
+        event.registerServerCommand(new CommandEasyTweaks());
     }
 }
